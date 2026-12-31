@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-shape="tall">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every show I&#x27;ve watched, ranked</title>
+<meta name="description" content="156 shows from best to worst, in tiers from S to F. Number 1: Attack on Titan.">
+<meta name="theme-color" content="#62caff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e3049" media="(prefers-color-scheme:dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solesky.github.io/tv-ranking/">
+<meta property="og:title" content="Every show I&#x27;ve watched, ranked">
+<meta property="og:description" content="156 shows from best to worst, in tiers from S to F. Number 1: Attack on Titan.">
+<meta property="og:image" content="https://solesky.github.io/tv-ranking/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;scrollbar-gutter:stable;
+--sky:light-dark(#62caff,#0e3049);--deep:light-dark(#9bdeff,#1b4a69);--ink:light-dark(#06283d,#eaf7ff);
+--card:light-dark(#fff,#205679);--off:light-dark(#d9f1fe,#123a55);--soft:light-dark(#0c3d5b,#b9dcf1);--sub:light-dark(#4a6679,#c3e2f4);
+--hit:light-dark(#d92d16,#ff7f69);--onhit:light-dark(#fff,#06283d);--one:#ffdc4d;--two:#ffb057;--three:#ff8d7e;--dark:#06283d;--shape:16/9;--small:158px;
+--big:'Lilita One','Arial Rounded MT Bold',system-ui,sans-serif}
+:root[data-shape=tall]{--shape:2/3;--small:124px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+html:has(dialog[open]){overflow:hidden}
+.wrap{width:100%;max-width:1320px;margin:auto;padding-inline:max(16px,3vw)}
+h1,h2,h3{font-family:var(--big);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,66px);max-width:11ch}
+p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--hit);outline-offset:2px}
+
+.pic{display:block;width:100%;height:auto;aspect-ratio:var(--shape);object-fit:cover;border-radius:9px;background-color:var(--off)}
+.pic.three{aspect-ratio:640/544}
+.pic.none{display:grid;place-items:center;background:var(--c);color:var(--dark);font:400 30px/1 var(--big)}
+
+/* the top: the title, how fresh the list is, and a wall of the best ones */
+header{position:relative;overflow:clip;display:grid;align-items:center;min-height:clamp(190px,21vw,300px);padding-block:18px}
+header .wrap>*{position:relative;max-width:44%}
+/* far enough to the right to stay clear of the title, on very wide screens too */
+.wall{position:absolute;right:min(-6%,130px - 13%);top:50%;width:60%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;transform:translateY(-50%) rotate(-7deg)}
+[data-shape=tall] .wall{grid-template-columns:repeat(9,minmax(0,1fr))}
+.wall .pic{box-shadow:0 0 0 5px var(--card);border-radius:9px}
+.top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:16px}
+.me{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:4px 18px 4px 5px;border-radius:15px;background:var(--deep);color:inherit;text-decoration:none;font-weight:500;font-size:14px;line-height:1.25}.me:hover{box-shadow:0 0 0 3px var(--hit)}
+.me img{display:block;width:42px;height:42px}.me b{display:block;font:400 19px/1.1 var(--big)}
+.now{display:flex;align-items:center;gap:9px;font-weight:500;line-height:1.3}
+.now i{flex:none;width:13px;height:13px;border-radius:50%;background:var(--soft);opacity:.5}
+.on .now i{background:#12a150;opacity:1;animation:beat 2.4s ease-out infinite}
+@media(prefers-color-scheme:dark){.on .now i{background:#5fe08f}}
+@keyframes beat{0%{box-shadow:0 0 0 0 #12a15099}70%,to{box-shadow:0 0 0 11px #12a15000}}
+
+.tabs{display:flex;gap:8px;margin:2px 0 12px}.tabs a{flex:0 1 190px;display:grid;align-content:center;min-height:54px;padding:6px 20px;border-radius:14px;background:var(--deep);color:inherit;text-decoration:none;font:400 23px/1.1 var(--big)}.tabs a:hover{box-shadow:inset 0 0 0 3px var(--hit)}.tabs [aria-current]{background:var(--hit);color:var(--onhit)}
+.which{display:grid;grid-template-columns:4fr 7fr 5fr;gap:6px;padding:6px;margin:6px 0 14px;border-radius:20px;background:var(--deep)}[data-shape=tall] .which{grid-template-columns:repeat(3,minmax(0,1fr))}
+.which button{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;align-content:center;min-height:62px;padding:8px 18px;border:0;border-radius:15px;background:none;font-weight:500;line-height:1.3;text-align:left}
+.which b{font:400 25px/1.15 var(--big);flex:1 0 100%}.which button:hover{box-shadow:inset 0 0 0 3px var(--hit)}.which [aria-pressed=true]{background:var(--ink);color:var(--sky)}.which i{font-style:normal}
+.find{display:flex;flex-wrap:wrap;gap:8px}
+.chips{display:contents}
+.chip{flex:none;min-height:44px;padding:6px 15px;border:0;border-radius:22px;background:var(--deep);font-weight:500;white-space:nowrap}.chip:hover{box-shadow:inset 0 0 0 3px var(--hit)}
+.chip[aria-pressed=true]{background:var(--hit);color:var(--onhit)}
+.find input{flex:1 1 200px;min-height:44px;padding:6px 16px;border:0;border-radius:13px;background:var(--card)}
+.find input::placeholder{color:var(--sub);opacity:1}
+
+/* tiers, S to F: a coloured block with the letter and its words beside the shows. The bar with the letters stays on the screen. */
+[data-t=S]{--t:#ff828b}[data-t=A]{--t:#ffb057}[data-t=B]{--t:#ffdc4d}[data-t=C]{--t:#9ce46c}[data-t=D]{--t:#62e2c8}[data-t=E]{--t:#a9bcff}[data-t=F]{--t:#d6c3f2}
+.strip{position:sticky;top:0;z-index:3;display:flex;gap:6px;margin:8px -8px 0;padding:8px;background:var(--sky)}
+.strip button{flex:1 1 46px;display:flex;gap:0 9px;align-items:center;justify-content:center;min-height:48px;padding:4px 2px;border:0;border-radius:13px;background:var(--t);color:var(--dark);font-weight:500;line-height:1.1}
+.strip b{font:400 27px/1 var(--big)}.strip button:hover:enabled{box-shadow:0 0 0 3px var(--hit)}
+.strip[hidden]+#board{margin-top:14px}
+.tier{margin-top:12px;scroll-margin-top:72px}#rows>.tier:first-child{margin-top:4px}
+.tier[data-t]{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px}
+.mark{border-radius:17px;background:var(--t);color:var(--dark);text-align:center;font-weight:500;line-height:1.3}
+.mark div{position:sticky;top:72px;display:grid;padding:16px 6px 14px}.mark h2{margin:0 0 5px;font-size:62px;line-height:1}.mark strong{font-weight:600;font-size:16px;line-height:1.2;margin-bottom:9px;text-wrap:balance}.mark span{font-size:14px}
+
+.k{position:relative;display:grid;grid-template-rows:auto 1fr;width:100%;height:100%;padding:5px;border:0;border-radius:14px;background:var(--card);text-align:left;font-weight:500;line-height:1.24;overflow-wrap:break-word;hyphens:auto}
+@media(hover:hover){.k{transition:translate .14s}.k:hover{box-shadow:0 0 0 3px var(--hit);translate:0 -3px}}
+.k>span{position:relative;display:grid;grid-template-rows:auto 1fr;align-content:start;padding:8px 5px 5px}
+.k small{font-weight:400;font-size:13px;line-height:1.3;color:var(--sub);margin-top:2px}
+.no{position:absolute;left:0;top:0;min-width:36px;padding:6px 9px 5px;border-radius:14px 0 12px 0;background:var(--ink);color:var(--sky);font:400 19px/1 var(--big);text-align:center}
+.no[data-t]{background:var(--t);color:var(--dark)}
+.pt{position:absolute;right:0;top:0;translate:0 -100%;padding:6px 8px 4px;border-radius:11px 0 9px 0;background:#06283dea;color:#ffdc4d;font:400 16px/1 var(--big)}.pt::before{content:"★";margin-right:4px}
+/* a star list: a block for every number of stars, and the number on a card is its stars, not its place. The colours are in stats.css. */
+[data-stars] .mark h2::after{content:"★";margin-left:2px;font-size:.5em;vertical-align:.32em}[data-stars] [data-t="?"] .mark h2::after{content:none}[data-stars] [data-t="?"] .mark,[data-stars] .strip [data-t="?"]{color:var(--ink)}
+@media(min-width:761px){[data-stars] .strip button{min-width:max-content;padding-inline:8px}}@media(max-width:760px){[data-stars] .strip span{display:none}}
+[data-stars] .rank .no[data-t]::before{content:"★";display:inline;margin:0 4px 0 0;padding:0;background:none;color:inherit;font-size:.8em}[data-stars] .says b{display:none}
+.rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--small)),1fr));gap:10px}
+.rank li,.top3 li{border-radius:14px}.top3 li{border-radius:20px}
+/* a podium: number 1 in the middle and biggest, number 2 on its left */
+.top3{display:grid;grid-template-columns:1.08fr 1.42fr .9fr;gap:12px;align-items:end;margin:8px 0 0}.in .top3{margin:0 0 12px}
+/* tall pictures: three of them leave room beside them, for the next ones or for a few words while there are none */
+[data-shape=tall] .top3{max-width:760px}[data-shape=tall] #board>.top3{margin-inline:auto}
+@media(min-width:1000px){
+[data-shape=tall] body:not(.fresh) .in:has(>.top3){display:grid;grid-template-columns:minmax(0,760px) minmax(394px,1fr);gap:12px;align-items:start}[data-shape=tall] body:not(.fresh) .in>.top3{margin:0}
+[data-shape=tall] body.fresh #board{display:grid;grid-template-columns:minmax(0,760px) minmax(280px,1fr);gap:0 38px;align-items:center}[data-shape=tall] body.fresh #soon{order:1}
+}
+.t1{grid-area:1/2}.t2{grid-area:1/1}.t3{grid-area:1/3}
+.top3 .k{height:auto;padding:8px;border-radius:20px;color:var(--dark)}.top3 .pic{border-radius:14px}
+.t1 .k{background:var(--one)}.t2 .k{background:var(--two)}.t3 .k{background:var(--three)}
+.top3 .k>span{padding:11px 8px 7px;font:400 clamp(18px,2.2vw,30px)/1.08 var(--big)}.t1 .k>span{font-size:clamp(24px,3.2vw,46px)}
+.top3 small{font:400 14px/1.3 Rubik,sans-serif;color:inherit;margin-top:4px}
+.top3 .pt{padding:9px 13px 6px;border-radius:16px 0 14px 0;font-size:24px}.t1 .pt{font-size:34px}
+.top3 .no{font-size:36px;padding:11px 18px 9px;border-radius:20px 0 16px 0;background:var(--dark);color:var(--one)}.t1 .no{font-size:58px;padding:14px 26px 11px}.top3 .t2 .no{color:var(--two)}.top3 .t3 .no{color:var(--three)}
+@media(min-width:1000px) and (max-width:1120px){[data-shape=tall] .in>.top3 .k>span{padding-inline:4px}[data-shape=tall] .in>.top3 small{font-size:12.5px}}
+/* where no block says it, the letter goes beside the number */
+.some .no[data-t]::before{content:attr(data-t);display:inline-block;margin:-6px 8px -5px -9px;padding:6px 8px 5px 10px;border-radius:14px 0 0 0;background:var(--dark);color:var(--t)}
+.mixed .no[data-t]::after{content:attr(data-t);display:inline-block;margin-left:12px;padding:5px 11px 3px;border-radius:9px;background:var(--t);color:var(--dark);font-size:.62em;vertical-align:.14em}
+/* the three places at the top while there is nothing to put there yet */
+#soon{margin:4px 0 18px}#soon h2{font-size:clamp(27px,3.6vw,46px)}#soon p{margin-top:9px;font-weight:500;font-size:18px;line-height:1.4;text-wrap:pretty}
+.gap .k{pointer-events:none}.gap .pic{background:#06283d1f;color:#06283d66;font-size:clamp(44px,7vw,96px)}.gap .k>span{color:#06283da6}
+/* a long word makes the name smaller, so that it stays on one line */
+@supports(width:1cqi){.rank .k>span,.top3 .k>span{container-type:inline-size}.rank .k>span>span,.top3 .k>span>span{font-size:clamp(9px,100cqi/var(--w,1),1em)}.rank .k small{font-size:clamp(9px,100cqi/var(--w,1),13px)}}
+/* just changed */
+.new{animation:lit 7s ease-out}@keyframes lit{0%,60%{box-shadow:0 0 0 6px var(--hit)}to{box-shadow:0 0 0 6px transparent}}
+#none{padding:18px 0;font-weight:500}
+footer{padding-block:34px 44px;color:var(--soft)}footer a{color:inherit}
+#say{position:fixed;left:50%;bottom:16px;z-index:5;translate:-50% 0;display:flex;align-items:center;gap:13px;width:max-content;max-width:calc(100vw - 24px);padding:7px 20px 7px 7px;border:0;border-radius:17px;background:var(--ink);color:var(--sky);font-weight:600;line-height:1.25;text-align:left;box-shadow:0 10px 34px #0007}
+#say .pic{width:84px;border-radius:11px}[data-shape=tall] #say .pic{width:44px}#say:empty{display:none}
+@media(prefers-reduced-motion:no-preference){#say{animation:rise .3s cubic-bezier(.2,.8,.3,1)}@keyframes rise{from{transform:translateY(120%)}}}
+
+/* the page of one show */
+dialog{width:min(1040px,100vw - 28px);max-width:none;height:fit-content;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:24px;background:var(--card);color:var(--ink);overflow:hidden auto;overscroll-behavior:contain}
+dialog::backdrop{background:#06283dc4}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;padding:14px;background:var(--t,#9bdeff);color:var(--dark)}
+[data-shape=tall] .hero{grid-template-columns:minmax(150px,290px) minmax(0,1fr)}
+.hero .pic{border-radius:14px}
+.side{display:flex;flex-direction:column;gap:13px;align-items:flex-start}
+.side h2{font-size:clamp(30px,4vw,48px);overflow-wrap:anywhere}
+.keys{display:flex;gap:6px;align-items:center;width:100%}.keys span{margin-right:auto;font:400 27px/1 var(--big)}
+.ib{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:13px;background:#ffffff94;color:var(--dark)}.ib:hover:enabled{background:#fff}.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.says{display:flex;align-items:center;gap:11px;font-weight:600;font-size:19px;line-height:1.2}.says b{flex:none;min-width:48px;padding:9px 12px 6px;border-radius:12px;background:var(--dark);color:var(--t,#fff);font:400 32px/1 var(--big);text-align:center}
+.score{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;max-width:100%;padding:10px 16px;border-radius:15px;background:var(--dark);color:#fff;font-weight:500}.score b{font:400 28px/1 var(--big);color:#ffdc4d}
+.stars{width:190px;max-width:100%;aspect-ratio:10;background:linear-gradient(90deg,#ffdc4d var(--v),#ffffff3d 0);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.7 7.3.9-5.4 5 1.4 7.2L12 17.7l-6.4 3.6L7 14.1l-5.4-5 7.3-.9z'/%3E%3C/svg%3E") 0 0/10% 100%}
+#g-src{font-weight:500}
+.go{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:8px 20px 8px 15px;border-radius:13px;background:var(--dark);color:#fff;font-weight:600;text-decoration:none}.go:hover{box-shadow:0 0 0 3px #fff}.go svg{width:19px;fill:currentColor}
+.more{display:grid;gap:22px;padding:22px 24px 26px}.more h3{font-size:23px;margin-bottom:8px}.more p{white-space:pre-line;overflow-wrap:anywhere;max-width:70ch;font-size:17px}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);margin-top:6px;border-radius:13px;background:var(--off);overflow:clip}.row>b{display:grid;align-content:center;justify-items:center;padding:6px;background:var(--t);color:var(--dark);font-size:13px;font-weight:600;line-height:1.15;text-align:center}.row>b i{font:400 28px/1 var(--big)}
+.row ul{display:flex;flex-wrap:wrap;gap:6px;padding:6px;min-height:72px}.row li{width:76px;border-radius:9px;background:var(--card);overflow:hidden;font-size:13px;font-weight:500;line-height:1.15}.row img,.row li>i{display:block;width:76px;height:76px;object-fit:cover}.row span{display:block;padding:5px;overflow-wrap:anywhere;font-size:min(13px,66px/var(--w,1))}
+
+/* the guessing game */
+#v-play{max-width:1060px;margin:8px auto 0}#v-play h2{font-size:clamp(28px,4vw,46px)}.p-top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}.p-top p{font-weight:500;font-size:18px}.p-top b{font:400 26px/1 var(--big);margin-left:3px}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}[data-shape=tall] .duel{max-width:680px;margin-inline:auto}
+.duel button{position:relative;display:grid;grid-template-rows:auto 1fr;padding:9px;border:0;border-radius:22px;background:var(--card);text-align:center}.duel .pic{border-radius:15px}.duel strong{display:grid;place-items:center;padding:14px 8px 10px;font:400 clamp(20px,2.8vw,33px)/1.08 var(--big)}.duel button:hover:enabled{box-shadow:0 0 0 4px var(--hit)}.duel button:disabled{opacity:1}
+.duel .no{font-size:clamp(28px,4vw,46px);padding:13px 22px 10px;border-radius:22px 0 18px 0;visibility:hidden}.told .duel .no{visibility:visible}.told .duel [data-win]{background:#9ce46c;color:var(--dark)}.told .duel button:not([data-win]){opacity:.62}
+#p-say{display:flex;gap:10px 18px;align-items:center;min-height:66px;padding:6px 0;font-weight:500;font-size:19px;line-height:1.3}#p-say button{flex:none;min-height:48px;padding:8px 24px;border:0;border-radius:14px;background:var(--hit);color:var(--onhit);font-weight:600}
+
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);gap:14px}[data-shape=tall] .hero{grid-template-columns:minmax(110px,34%) minmax(0,1fr)}[data-shape=tall] .keys{flex-wrap:wrap;justify-content:flex-end}[data-shape=tall] .keys span{order:1;flex:1 0 100%}.more{padding-inline:16px}.row{grid-template-columns:70px minmax(0,1fr)}}
+@media(max-width:640px){
+header{min-height:210px}header .wrap>*{max-width:54%}.tabs{gap:6px}.tabs a{flex:1 1 0;padding:6px 12px;font-size:20px;min-height:50px}[data-shape=wide] .duel{grid-template-columns:minmax(0,1fr)}.duel{gap:11px}.duel button{padding:7px;border-radius:18px}.duel strong{padding:10px 6px 6px}.top{margin-top:12px;gap:10px}.now{font-size:15px}
+.wall,[data-shape=tall] .wall{width:50%;right:-9%;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.wall .pic{box-shadow:0 0 0 3px var(--card)}
+.which{grid-template-columns:3fr 3fr 4fr}.which button{padding:8px 4px 8px 12px;font-size:14px;line-height:1.25}.which b{font-size:19px}.which i{display:none}
+.chips{display:flex;gap:7px;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none;flex:1 0 calc(100% + 32px)}
+.top3{grid-template-columns:1fr 1fr;align-items:stretch;gap:9px}.top3 .k{height:100%}.t1{grid-area:1/1/2/3}.t2{grid-area:2/1}.t3{grid-area:2/2}
+[data-shape=tall] .top3{grid-template-columns:1fr 1.32fr .9fr;align-items:end;gap:7px}[data-shape=tall] .top3 .k{height:auto;padding:5px;border-radius:14px}[data-shape=tall] .top3 .pic{border-radius:10px}
+[data-shape=tall] .t1{grid-area:1/2}[data-shape=tall] .t2{grid-area:1/1}[data-shape=tall] .t3{grid-area:1/3}
+[data-shape=tall] .top3 .k>span{padding:7px 3px 4px;font-size:15.5px}[data-shape=tall] .t1 .k>span{font-size:20px}[data-shape=tall] .top3 small{font-size:12.5px}
+[data-shape=tall] .top3 .no{font-size:23px;padding:8px 11px 6px;border-radius:14px 0 12px 0}[data-shape=tall] .t1 .no{font-size:34px;padding:10px 16px 7px}[data-shape=tall] .top3 .pt{font-size:16px;padding:6px 8px 4px;border-radius:12px 0 10px 0}[data-shape=tall] .t1 .pt{font-size:20px}
+.rank{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.strip{gap:4px}.strip button{flex:1 1 37px;border-radius:11px;min-height:44px}.strip b{font-size:23px}.strip span{display:none}
+.tier[data-t]{grid-template-columns:minmax(0,1fr);gap:8px}.mark{border-radius:13px}.mark div{position:static;display:flex;align-items:center;gap:12px;padding:6px 14px}.mark h2{font-size:32px;margin:0}.mark strong{margin:0 auto 0 0}
+.rank .k{font-size:13.5px;padding:4px;border-radius:12px}.rank .k>span{padding:6px 1px 4px 2px}.rank .pt{font-size:14px;padding:5px 6px 3px}
+.no{font-size:17px;min-width:30px;padding:5px 7px 4px;border-radius:12px 0 10px 0}.some .no[data-t]::before{margin:-5px 6px -4px -7px;padding:5px 6px 4px 8px;border-radius:12px 0 0 0}
+}
+/* the narrowest phones: long names still fit on one line */
+@media(max-width:380px){.rank .k{font-size:12.2px}[data-shape=tall] .top3 .k>span{padding-inline:1px}[data-shape=tall] .top3 small{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.new{box-shadow:0 0 0 6px var(--hit)}}
+/* the colours of a star list, by how many stars: the same ones as for S to F where the scores are the same */
+[data-t="10"]{--t:#ff9bd2}[data-t="9"]{--t:#ff828b}[data-t="8"]{--t:#ffb057}[data-t="7"]{--t:#ffdc4d}[data-t="6"]{--t:#9ce46c}[data-t="5"]{--t:#62e2c8}[data-t="4"]{--t:#a9bcff}[data-t="3"]{--t:#d6c3f2}[data-t="2"]{--t:#d5dde4}[data-t="1"]{--t:#bfccd6}[data-t="0"]{--t:#a9bac7}[data-t="?"]{--t:var(--deep)}
+
+/* The Stats page, for the window (served by app.pyw) and the online page (put in by make_public.py). stats.js makes what is in it. */
+.s{--bar:light-dark(#0f7fc4,#62caff);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.s>section{grid-column:1/-1;padding:22px 24px 24px;border-radius:22px;background:var(--card)}.s>.s-half{grid-column:span 1}
+.s h3{margin:0 0 5px;font-size:clamp(25px,2.6vw,33px)}.s h4{margin:0 0 3px;font:400 21px/1.1 var(--big)}
+.s .s-note{margin:0 0 14px;max-width:64ch;color:var(--sub);line-height:1.4}
+.s ul{margin:0;padding:0;list-style:none}
+.s button{font:inherit;color:inherit;text-align:left;cursor:pointer}
+.s-star{font:400 20px/1 var(--big);white-space:nowrap}.s-star::before{content:"★";margin-right:4px;color:light-dark(#d47600,#ffdc4d)}
+
+/* a picture that opens its page */
+.s-p{position:relative;display:block;width:100%;padding:0;border:0;border-radius:9px;background:none}.s-p:hover,.s-card:hover{box-shadow:0 0 0 3px var(--hit)}
+.s-p .no{min-width:0;padding:4px 7px 3px;border-radius:9px 0 9px 0;font-size:15px}
+.s-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}[data-shape=tall] .s-row{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+.s .pic.none{font-size:19px}
+
+/* the dark one at the top: big numbers beside the scores */
+.s>.s-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px 44px;padding:28px 30px 26px;background:var(--dark);color:#fff}
+.s-big{display:grid;align-content:center;gap:16px}.s-big p{display:flex;flex-wrap:wrap;gap:2px 13px;align-items:baseline;font-size:18px;font-weight:500;line-height:1.25}.s-big b{font:400 clamp(38px,4.6vw,58px)/.92 var(--big);color:#ffdc4d}
+.s-chart{display:flex;flex-direction:column}.s-chart .s-cols{flex:1;min-height:218px;height:auto}.s-top .s-in{grid-column:1/-1}.s-top>.s-note{grid-column:1/-1;margin:-6px 0 0;color:#b9dcf1}.s-top .s-in h4{margin-bottom:10px}
+
+/* bars that stand up */
+.s-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;height:218px;margin-top:12px}
+.s-cols>*{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;padding:0;border:0;background:none}
+.s-cols i{position:relative;width:100%;max-width:26px;height:calc((100% - 22px)*var(--h,0)/100%);min-height:0;border-radius:4px 4px 0 0;background:var(--t,var(--bar))}
+.s-cols i{height:max(3px,calc(var(--h)*.9))}.s-cols [disabled] i{height:0}.s-cols button:disabled{opacity:1;cursor:default}
+.s-cols i b{position:absolute;left:50%;bottom:100%;translate:-50% -3px;font:400 17px/1 var(--big);color:inherit}.s-top .s-cols b{color:#fff}
+.s-cols button:hover:enabled i{filter:brightness(1.14)}.s-cols [aria-pressed=true]:enabled i{box-shadow:0 0 0 2px var(--dark),0 0 0 5px #fff}
+.s-axis{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:2px;margin-top:4px}.s-axis span{padding:4px 0 3px;border-radius:4px;background:var(--t);color:var(--dark);font:400 16px/1 var(--big);text-align:center}
+.s-nums{position:relative}.s-nums b{position:absolute;right:0;top:0;color:#b9dcf1;font:500 14px/1.3 Rubik,sans-serif}.s-nums span{padding:0;background:none;color:#b9dcf1;font:500 14px/1.3 Rubik,sans-serif;text-align:left}
+.s-small{height:150px;max-width:calc(var(--n)*62px)}.s-small span{margin-top:5px;font-size:14px;line-height:1.2;color:var(--sub)}.s-small>div{outline-offset:0;border-radius:6px}
+
+/* cards with a picture, a name and a line */
+.s-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,164px),1fr));gap:10px;margin-top:18px}[data-shape=tall] .s-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr))}
+.s-card{display:flex;flex-direction:column;gap:0;padding:5px;border:0;border-radius:14px;background:var(--off);line-height:1.24}.s-pic{position:relative;display:block}.s-pic .no{padding:7px 10px 5px;border-radius:9px 0 12px 0;font-size:21px}
+.s-card strong{padding:9px 5px 0;font-weight:500;overflow-wrap:anywhere}.s-card small{padding:2px 5px 6px;font-size:14px;line-height:1.3;color:var(--sub)}
+.s-odds,[data-shape=tall] .s-odds{grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr))}[data-shape=tall] .s-odds{grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr))}.s-odds .s-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}.s-card em{padding:7px 5px 9px;font:400 19px/1.1 var(--big)}
+
+/* every group cut into its tiers */
+.s-key{display:flex;gap:2px;margin:0 0 12px}.s-key span{min-width:26px;padding:5px 7px 3px;border-radius:5px;background:var(--t);color:var(--dark);font:400 15px/1 var(--big);text-align:center}
+.s-mix{display:grid;gap:9px}.s-mix li{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto 78px;gap:0 14px;align-items:center}[data-shape=tall] .s-mix li{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) auto 40px}
+.s-mix strong{display:block;font-weight:600;line-height:1.2}.s-mix small{font-size:14px;color:var(--sub)}
+.s-bar{display:flex;gap:2px;height:26px;border-radius:5px;overflow:hidden}.s-bar i{display:grid;place-items:center;min-width:3px;background:var(--t);color:var(--dark);font:500 14px/1 Rubik,sans-serif}
+
+/* them against everyone else: a filled dot and a ring on one line from 0 to 10 */
+.s-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}.s-vs{display:grid;gap:13px}
+.s-vs li,.s-bars li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}[data-shape=tall] .s-vs li,[data-shape=tall] .s-bars li{grid-template-columns:48px minmax(0,1fr)}
+.s-vs strong,.s-bars strong{display:block;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.s-line{position:relative;height:16px;margin:6px 8px 3px}.s-line::before{content:"";position:absolute;inset:7px -8px;border-radius:1px;background:var(--off)}.s-line::after{content:"";position:absolute;top:6px;height:4px;border-radius:2px;left:min(var(--a),var(--b));right:calc(100% - max(var(--a),var(--b)));background:var(--sub);opacity:.45}
+.s-line i,.s-line u{position:absolute;z-index:1;top:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;left:var(--a);background:var(--hit);box-shadow:0 0 0 2px var(--card)}.s-line u{left:var(--b);border:4px solid var(--bar);background:var(--card)}
+.s-vs small{display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px;color:var(--sub)}.s-vs small b{color:var(--ink);font-weight:600}.s-vs small span{display:flex;gap:6px;align-items:center}.s-vs small span::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--hit)}.s-vs small span+span::before{border:3px solid var(--bar);background:none}
+
+/* bars that lie down */
+.s-bars{display:grid;gap:11px}@media(min-width:861px){section:not(.s-half)>.s-twice{grid-template-rows:repeat(var(--rows),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:13px 40px}}.s-bars li:not(:has(.s-p)){grid-template-columns:minmax(0,1fr) auto}
+.s-fill{display:flex;align-items:center;gap:9px;margin:4px 0 2px}.s-fill i{flex:0 1 auto;width:calc(var(--v)*.8);min-width:3px;height:18px;border-radius:0 4px 4px 0;background:var(--bar)}.s-fill b{font-weight:600;white-space:nowrap}.s-bars small{font-size:14px;color:var(--sub)}
+.s-bars li:not(:has(.s-p))>div{display:grid;grid-template-columns:7.4em minmax(0,1fr);align-items:center;gap:12px}
+
+/* series and characters */
+.s-series{display:grid;gap:10px}.s-series li{display:grid;grid-template-columns:200px minmax(0,1fr);border-radius:15px;background:var(--off);overflow:clip}.s-series li>div:first-child{display:grid;align-content:center;gap:3px;padding:12px 16px;background:var(--t,var(--deep));color:var(--dark);line-height:1.2}.s-series strong{font:400 21px/1.08 var(--big)}.s-series .s-star::before{color:inherit}.s-series .s-row{padding:9px;align-content:center;grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}[data-shape=tall] .s-series .s-row{grid-template-columns:repeat(auto-fill,minmax(58px,66px))}
+.s-chars{margin-top:12px}.s-chars>button{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;min-height:44px;padding:4px 0;border:0;background:none}.s-chars strong{font:400 21px/1.1 var(--big)}.s-chars>button:hover strong{text-decoration:underline;text-underline-offset:4px}
+.s-chars ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.s-chars li{border-radius:10px;background:var(--off);overflow:hidden;font-size:13px;font-weight:500;line-height:1.15}.s-chars img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top}.s-chars li span{display:block;padding:5px 6px 6px;overflow-wrap:anywhere}
+
+#tip{position:fixed;z-index:8;max-width:min(320px,100vw - 12px);padding:6px 11px;border-radius:9px;background:var(--ink);color:var(--sky);font-weight:500;font-size:15px;line-height:1.3;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.s-go .s-cols i{animation:s-up .5s cubic-bezier(.2,.8,.3,1) backwards;transform-origin:bottom}.s-go .s-fill i,.s-go .s-bar{animation:s-out .5s cubic-bezier(.2,.8,.3,1) backwards;transform-origin:left}@keyframes s-up{from{transform:scaleY(0)}}@keyframes s-out{from{transform:scaleX(0)}}}
+
+@media(max-width:1000px){.s>.s-half{grid-column:1/-1}}
+@media(max-width:760px){.s>.s-top{grid-template-columns:minmax(0,1fr)}.s-two{grid-template-columns:minmax(0,1fr)}.s-series li{grid-template-columns:minmax(0,1fr)}.s-series li>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:9px 13px}}
+@media(max-width:640px){
+.s>section{padding:18px 14px 16px;border-radius:18px}.s>.s-top{padding:20px 16px 18px}.s-big{gap:11px}.s-big p{font-size:17px}
+.s-cols{height:180px}.s-small{height:130px}.s-small span{font-size:12.5px}.s-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}[data-shape=tall] .s-row{grid-template-columns:repeat(6,minmax(0,1fr))}.s-in .s-p:nth-child(n+13){display:none}
+.s-cards,.s-odds,[data-shape=tall] .s-odds{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}[data-shape=tall] .s-cards:not(.s-odds){grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-mix li,[data-shape=tall] .s-mix li{grid-template-columns:minmax(0,1fr) auto 62px;gap:4px 10px}[data-shape=tall] .s-mix li{grid-template-columns:minmax(0,1fr) auto 34px}.s-mix li>div:first-child{display:flex;gap:8px;align-items:baseline}.s-mix .s-bar{grid-area:2/1/3/3}.s-mix .s-p{grid-area:1/3/3/4}
+.s-vs li,.s-bars li{grid-template-columns:78px minmax(0,1fr);gap:11px}
+.s-chars ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+}
+
+</style>
+</head>
+<body>
+<header>
+<div class="wall" id="wall" aria-hidden="true"></div>
+<div class="wrap"><h1>Every show I&#x27;ve watched, ranked</h1><div class="top"><a class="me" href="https://solesky.github.io/"><img src="solesky.png" alt="" width="42" height="42"><span><b>Solesky</b>All my links</span></a><p class="now"><i></i><span id="when"></span></p></div></div>
+</header>
+<main class="wrap">
+<nav class="tabs" id="tabs" aria-label="Pages"><a href="#full" data-v="list">List</a><a href="#stats" data-v="stats">Stats</a><a href="#play" data-v="play">Play</a></nav>
+<div class="which" id="which" role="group" aria-label="Which list" hidden></div>
+<section id="v-list">
+<div class="find" id="find"><div class="chips" id="chips" role="group" aria-label="Which kind of show"></div><input id="q" type="search" autocomplete="off" aria-label="Find a show" placeholder="Find a show"></div>
+<div class="strip" id="strip" role="group" aria-label="Go to a tier" hidden></div>
+<div id="board"><div id="soon" hidden><h2></h2><p>Keep this page open and you'll see each show land here as I rank it.</p></div><ol class="top3" id="top3"></ol><div id="rows"></div></div>
+<p id="none" role="status" hidden>No show on the list matches that.</p>
+</section>
+<section id="v-stats" hidden></section>
+<section id="v-play" hidden><div class="p-top"><h2>Which one did I rank higher?</h2><p>In a row <b id="p-now">0</b> &nbsp; Your best <b id="p-best">0</b></p></div><div id="p-say" role="status"></div><div class="duel" id="duel"></div></section>
+<noscript><ol style="list-style:decimal;padding-left:3em">
+<li>Attack on Titan (9.9 out of 10)</li>
+<li>Game of Thrones (9.9 out of 10)</li>
+<li>Hunter x Hunter (9.7 out of 10)</li>
+<li>Breaking Bad (9.7 out of 10)</li>
+<li>Invincible (9.4 out of 10)</li>
+<li>Fullmetal Alchemist: Brotherhood (9.3 out of 10)</li>
+<li>Tom and Jerry (9.3 out of 10)</li>
+<li>Peaky Blinders (9.0 out of 10)</li>
+<li>A Knight of the Seven Kingdoms (9.0 out of 10)</li>
+<li>Planet Earth (9.0 out of 10)</li>
+<li>Planet Earth III (9.0 out of 10)</li>
+<li>Planet Earth II (9.0 out of 10)</li>
+<li>Prison Break (8.9 out of 10)</li>
+<li>Money Heist (8.8 out of 10)</li>
+<li>Death Note (8.9 out of 10)</li>
+<li>Vinland Saga (8.9 out of 10)</li>
+<li>Dexter (8.8 out of 10)</li>
+<li>Dexter: Resurrection (8.8 out of 10)</li>
+<li>The Penguin (8.7 out of 10)</li>
+<li>The Last Kingdom (8.7 out of 10)</li>
+<li>Shōgun (8.7 out of 10)</li>
+<li>Severance (8.7 out of 10)</li>
+<li>Demon Slayer (8.6 out of 10)</li>
+<li>Cyberpunk: Edgerunners (8.6 out of 10)</li>
+<li>Arcane (8.5 out of 10)</li>
+<li>Takopi&#x27;s Original Sin (8.5 out of 10)</li>
+<li>The Boys (8.5 out of 10)</li>
+<li>Power Rangers (8.5 out of 10)</li>
+<li>Kitchen Nightmares (8.4 out of 10)</li>
+<li>Hell&#x27;s Kitchen (8.4 out of 10)</li>
+<li>Jujutsu Kaisen (8.2 out of 10)</li>
+<li>Pingu (8.5 out of 10)</li>
+<li>Misfits (8.0 out of 10)</li>
+<li>Ben 10 (8.1 out of 10)</li>
+<li>Mr. Bean: The Animated Series (8.0 out of 10)</li>
+<li>The Garfield Show (8.0 out of 10)</li>
+<li>Grandpa in My Pocket (10.0 out of 10)</li>
+<li>Peppa Pig (10.0 out of 10)</li>
+<li>After Life (8.0 out of 10)</li>
+<li>Britain&#x27;s Got Talent (8.0 out of 10)</li>
+<li>Countdown (8.0 out of 10)</li>
+<li>The Chase (8.0 out of 10)</li>
+<li>Ben &amp; Holly&#x27;s Little Kingdom (8.0 out of 10)</li>
+<li>Rastamouse (8.0 out of 10)</li>
+<li>The Smurfs (8.0 out of 10)</li>
+<li>The Amazing World of Gumball (8.0 out of 10)</li>
+<li>Oggy and the Cockroaches (8.0 out of 10)</li>
+<li>Daredevil: Born Again (8.0 out of 10)</li>
+<li>Smiling Friends (8.0 out of 10)</li>
+<li>Regular Show (8.0 out of 10)</li>
+<li>Clash-A-Rama! (8.0 out of 10)</li>
+<li>Lanterns (7.6 out of 10)</li>
+<li>Pat &amp; Mat (7.5 out of 10)</li>
+<li>Adventure Time (7.5 out of 10)</li>
+<li>Deal or No Deal (7.5 out of 10)</li>
+<li>Dexter: New Blood (7.5 out of 10)</li>
+<li>Rick and Morty (7.5 out of 10)</li>
+<li>Two and a Half Men (7.5 out of 10)</li>
+<li>The Pink Panther (7.5 out of 10)</li>
+<li>Community (7.5 out of 10)</li>
+<li>The End of the F***ing World (7.5 out of 10)</li>
+<li>The Punisher (7.7 out of 10)</li>
+<li>Daredevil (7.5 out of 10)</li>
+<li>The Queen&#x27;s Gambit (7.5 out of 10)</li>
+<li>Scooby-Doo, Where Are You! (7.5 out of 10)</li>
+<li>Chainsaw Man (7.0 out of 10)</li>
+<li>Black Mirror (7.0 out of 10)</li>
+<li>Ted Lasso (7.0 out of 10)</li>
+<li>Squid Game (7.1 out of 10)</li>
+<li>House of the Dragon (7.2 out of 10)</li>
+<li>Son of a Donkey (7.0 out of 10)</li>
+<li>House (7.0 out of 10)</li>
+<li>You&#x27;ve Been Framed! (7.0 out of 10)</li>
+<li>A Series of Unfortunate Events (7.0 out of 10)</li>
+<li>Snowfall (7.0 out of 10)</li>
+<li>In the Night Garden (7.0 out of 10)</li>
+<li>Horrid Henry (7.0 out of 10)</li>
+<li>LEGO Ninjago (7.0 out of 10)</li>
+<li>Pokémon (7.0 out of 10)</li>
+<li>Looney Tunes (7.0 out of 10)</li>
+<li>Octonauts (7.0 out of 10)</li>
+<li>Baki (6.7 out of 10)</li>
+<li>The Umbrella Academy (6.6 out of 10)</li>
+<li>Young Sheldon (6.5 out of 10)</li>
+<li>Doctor Who (6.5 out of 10)</li>
+<li>The Bear (6.5 out of 10)</li>
+<li>The Big Bang Theory (6.5 out of 10)</li>
+<li>Loki (6.5 out of 10)</li>
+<li>Thomas &amp; Friends (6.5 out of 10)</li>
+<li>Stranger Things (6.1 out of 10)</li>
+<li>Orb: On the Movements of the Earth (6.0 out of 10)</li>
+<li>The Promised Neverland (6.0 out of 10)</li>
+<li>The Last of Us (6.0 out of 10)</li>
+<li>Tree Fu Tom (6.0 out of 10)</li>
+<li>The Walking Dead (6.0 out of 10)</li>
+<li>Peacemaker (6.0 out of 10)</li>
+<li>Suits (6.0 out of 10)</li>
+<li>The Witcher (6.0 out of 10)</li>
+<li>Friends (6.0 out of 10)</li>
+<li>Fallout (6.0 out of 10)</li>
+<li>Gen V (6.0 out of 10)</li>
+<li>Teenage Mutant Ninja Turtles (6.0 out of 10)</li>
+<li>The Good Place (5.5 out of 10)</li>
+<li>Ninja Warrior UK (5.5 out of 10)</li>
+<li>Reacher (5.5 out of 10)</li>
+<li>WandaVision (5.5 out of 10)</li>
+<li>My Hero Academia (5.5 out of 10)</li>
+<li>South Park (5.5 out of 10)</li>
+<li>Dexter: Original Sin (5.0 out of 10)</li>
+<li>Postman Pat (5.0 out of 10)</li>
+<li>Bob the Builder (5.0 out of 10)</li>
+<li>Teletubbies (5.0 out of 10)</li>
+<li>Shameless (US) (5.0 out of 10)</li>
+<li>What If...? (5.0 out of 10)</li>
+<li>Lucifer (5.0 out of 10)</li>
+<li>Raa Raa the Noisy Lion (5.0 out of 10)</li>
+<li>The Seven Deadly Sins (5.0 out of 10)</li>
+<li>DreamWorks Dragons (5.0 out of 10)</li>
+<li>To Be Hero X (5.0 out of 10)</li>
+<li>13 Reasons Why (4.5 out of 10)</li>
+<li>From (4.5 out of 10)</li>
+<li>Numberblocks (5.0 out of 10)</li>
+<li>The Vampire Diaries (4.5 out of 10)</li>
+<li>Alphablocks (5.0 out of 10)</li>
+<li>Numberjacks (4.0 out of 10)</li>
+<li>Charlie and Lola (4.0 out of 10)</li>
+<li>Timmy Time (4.0 out of 10)</li>
+<li>Paw Patrol (4.0 out of 10)</li>
+<li>Sherlock (4.0 out of 10)</li>
+<li>Lupin (2.0 out of 10)</li>
+<li>The Walking Dead: The Ones Who Live (4.0 out of 10)</li>
+<li>Gotham (4.0 out of 10)</li>
+<li>Kaiju No. 8 (4.0 out of 10)</li>
+<li>One-Punch Man (4.0 out of 10)</li>
+<li>Monster (4.0 out of 10)</li>
+<li>Hey Duggee (4.0 out of 10)</li>
+<li>Something Special (4.0 out of 10)</li>
+<li>JoJo&#x27;s Bizarre Adventure (4.0 out of 10)</li>
+<li>Waybuloo (3.5 out of 10)</li>
+<li>ZingZillas (3.5 out of 10)</li>
+<li>Lord of Mysteries (3.5 out of 10)</li>
+<li>Fear the Walking Dead (3.0 out of 10)</li>
+<li>Riverdale (3.0 out of 10)</li>
+<li>Hell&#x27;s Paradise (3.0 out of 10)</li>
+<li>Modern Family (3.0 out of 10)</li>
+<li>Beast Games (3.0 out of 10)</li>
+<li>Psycho-Pass (2.5 out of 10)</li>
+<li>The Falcon and the Winter Soldier (2.5 out of 10)</li>
+<li>Mister Maker (4.0 out of 10)</li>
+<li>The Walking Dead: Dead City (2.0 out of 10)</li>
+<li>Ms. Marvel (1.5 out of 10)</li>
+<li>Sex Education (1.0 out of 10)</li>
+<li>EastEnders (1.0 out of 10)</li>
+<li>High School DxD (1.0 out of 10)</li>
+<li>One Piece (1.0 out of 10)</li>
+<li>Bodies (0.5 out of 10)</li>
+</ol></noscript>
+</main>
+<footer class="wrap"><p>This page is live: when I move a show, you'll see it move here a few seconds later. Posters, ratings and episode counts are from <a href="https://www.tvmaze.com/">TVmaze</a>, and a few posters from Wikipedia. Character pictures are from <a href="https://anilist.co/">AniList</a> and <a href="https://kitsu.app/">Kitsu</a>.</p></footer>
+<button id="say" type="button" hidden></button>
+<dialog id="sheet" aria-labelledby="g-name">
+<div class="hero" id="hero"><div id="g-pic"></div><div class="side">
+<div class="keys"><span id="g-no"></span><button class="ib" data-do="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" data-do="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="ib" data-do="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<h2 id="g-name"></h2>
+<p class="says" id="g-tier"><b></b><span></span></p>
+<p class="score" id="g-score"><b></b><span class="stars" aria-hidden="true"></span></p>
+<p id="g-src"></p>
+<a class="go" id="g-see" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch the trailer</a>
+</div></div>
+<div class="more" id="g-more" hidden></div>
+</dialog>
+<script type="application/json" id="setup">{"live":"https://raw.githubusercontent.com/solesky/tv-ranking/live/","shape":"tall","words":{"game":"show","games":"shows","playing":"watching","where":"What kind of show is it?","found":"From your tier list and your streams","search":"trailer"},"groups":{"drama":"Drama and crime","scifi":"Sci-fi and fantasy","hero":"Superheroes","anime":"Anime","toon":"Cartoons","kids":"Kids' shows","comedy":"Comedy","real":"Reality shows","doc":"Documentaries"},"tiers":{"S":"Best of the best","A":"Really good","B":"Good","C":"It's alright","D":"A bit meh","E":"Not good","F":"Never again"},"lists":{"of":["kids"],"both":false,"short":{"at":"no-kids","name":"No kids' shows","about":"Your full list without the kids' shows."},"only":{"at":"kids","name":"Kids' shows","about":"Only the kids' shows, in the same order as your full list."},"put":"Take it out of the kids' shows","leave":"Put it with the kids' shows"},"stats":{"decades":true,"years":"Best of every decade","yearsnote":"By when each show first came out.","kinds":"Every kind of show","kindsnote":"How each kind is spread over the tiers, and a favourite from each.","them":"Others","versus":"Against everyone else","versusnote":"{Your} score next to the average score that people give it on TVmaze.","series":{"The Walking Dead":"walking dead","Dexter":"^dexter","Planet Earth":"^planet earth","Daredevil":"daredevil","Game of Thrones":"game of thrones|house of the dragon|seven kingdoms","Marvel":"^(loki|wandavision|what if|ms\\.? marvel|the falcon|daredevil|the punisher|moon knight|hawkeye|she-hulk|agent|jessica jones|luke cage|iron fist|the defenders|echo|ironheart|agatha|x-men)","Dragon Ball":"dragon ball","Pokémon":"pok[eé]mon","Ben 10":"^ben 10","The Boys":"^(the boys|gen v)","Breaking Bad":"breaking bad|better call saul","Doctor Who":"doctor who|torchwood","Scooby-Doo":"scooby"}},"stars":null}</script>
+<script type="application/json" id="data">{"r":["attack-on-titan","game-of-thrones","hunter-x-hunter","breaking-bad","invincible","fullmetal-alchemist-brotherhood","tom-and-jerry","peaky-blinders","a-knight-of-the-seven-kingdoms","planet-earth","planet-earth-iii","planet-earth-ii","prison-break","money-heist","death-note","vinland-saga","dexter","dexter-resurrection","the-penguin","the-last-kingdom","shogun","severance","demon-slayer","cyberpunk-edgerunners","arcane","takopi-s-original-sin","the-boys","power-rangers","kitchen-nightmares","hell-s-kitchen","jujutsu-kaisen","pingu","misfits","ben-10","mr-bean-the-animated-series","the-garfield-show","grandpa-in-my-pocket","peppa-pig","after-life","britain-s-got-talent","countdown","the-chase","ben-holly-s-little-kingdom","rastamouse","the-smurfs","the-amazing-world-of-gumball","oggy-and-the-cockroaches","daredevil-born-again","smiling-friends","regular-show","clash-a-rama","lanterns","pat-mat","adventure-time","deal-or-no-deal","dexter-new-blood","rick-and-morty","two-and-a-half-men","the-pink-panther","community","the-end-of-the-f-ing-world","the-punisher","daredevil","the-queen-s-gambit","scooby-doo-where-are-you","chainsaw-man","black-mirror","ted-lasso","squid-game","house-of-the-dragon","son-of-a-donkey","house","you-ve-been-framed","a-series-of-unfortunate-events","snowfall","in-the-night-garden","horrid-henry","lego-ninjago","pokemon","looney-tunes","octonauts","baki","the-umbrella-academy","young-sheldon","doctor-who","the-bear","the-big-bang-theory","loki","thomas-friends","stranger-things","orb-on-the-movements-of-the-earth","the-promised-neverland","the-last-of-us","tree-fu-tom","the-walking-dead","peacemaker","suits","the-witcher","friends","fallout","gen-v","teenage-mutant-ninja-turtles","the-good-place","ninja-warrior-uk","reacher","wandavision","my-hero-academia","south-park","dexter-original-sin","postman-pat","bob-the-builder","teletubbies","shameless-us","what-if","lucifer","raa-raa-the-noisy-lion","the-seven-deadly-sins","dreamworks-dragons","to-be-hero-x","13-reasons-why","from","numberblocks","the-vampire-diaries","alphablocks","numberjacks","charlie-and-lola","timmy-time","paw-patrol","sherlock","lupin","the-walking-dead-the-ones-who-live","gotham","kaiju-no-8","one-punch-man","monster","hey-duggee","something-special","jojo-s-bizarre-adventure","waybuloo","zingzillas","lord-of-mysteries","fear-the-walking-dead","riverdale","hell-s-paradise","modern-family","beast-games","psycho-pass","the-falcon-and-the-winter-soldier","mister-maker","the-walking-dead-dead-city","ms-marvel","sex-education","eastenders","high-school-dxd","one-piece","bodies"],"g":{"attack-on-titan":["Attack on Titan","anime","",2,1,0,""],"game-of-thrones":["Game of Thrones","scifi","",2,1,0,""],"hunter-x-hunter":["Hunter x Hunter","anime","",2,1,0,""],"breaking-bad":["Breaking Bad","drama","",2,1,0,""],"invincible":["Invincible","hero toon","",2,1,0,""],"fullmetal-alchemist-brotherhood":["Fullmetal Alchemist: Brotherhood","anime","",2,1,0,""],"tom-and-jerry":["Tom and Jerry","toon","",2,1,0,""],"peaky-blinders":["Peaky Blinders","drama","",2,1,0,""],"a-knight-of-the-seven-kingdoms":["A Knight of the Seven Kingdoms","scifi","",2,1,0,""],"planet-earth":["Planet Earth","doc","",2,1,0,""],"planet-earth-iii":["Planet Earth III","doc","",2,1,0,""],"planet-earth-ii":["Planet Earth II","doc","",2,1,0,""],"prison-break":["Prison Break","drama","",2,1,0,""],"money-heist":["Money Heist","drama","",2,1,0,""],"death-note":["Death Note","anime","",2,1,0,""],"vinland-saga":["Vinland Saga","anime","",2,1,0,""],"dexter":["Dexter","drama","",2,1,0,""],"dexter-resurrection":["Dexter: Resurrection","drama","",2,1,0,""],"the-penguin":["The Penguin","hero","",2,1,0,""],"the-last-kingdom":["The Last Kingdom","drama","",2,1,0,""],"shogun":["Shōgun","drama","",2,1,0,""],"severance":["Severance","scifi","",2,1,0,""],"demon-slayer":["Demon Slayer","anime","",2,1,0,""],"cyberpunk-edgerunners":["Cyberpunk: Edgerunners","anime","",2,1,0,""],"arcane":["Arcane","toon","",2,1,0,""],"takopi-s-original-sin":["Takopi's Original Sin","anime","",2,1,0,""],"the-boys":["The Boys","hero","",2,1,0,""],"power-rangers":["Power Rangers","kids","",2,0,1,""],"kitchen-nightmares":["Kitchen Nightmares","real","",2,1,0,""],"hell-s-kitchen":["Hell's Kitchen","real","",2,1,0,""],"jujutsu-kaisen":["Jujutsu Kaisen","anime","",2,1,0,""],"pingu":["Pingu","kids","",2,0,1,""],"misfits":["Misfits","scifi","",2,1,0,""],"ben-10":["Ben 10","toon","",2,1,0,""],"mr-bean-the-animated-series":["Mr. Bean: The Animated Series","toon","",2,1,0,""],"the-garfield-show":["The Garfield Show","toon","",2,1,0,""],"grandpa-in-my-pocket":["Grandpa in My Pocket","kids","",2,0,1,""],"peppa-pig":["Peppa Pig","kids","",2,0,1,""],"after-life":["After Life","comedy","",2,1,0,""],"britain-s-got-talent":["Britain's Got Talent","real","",2,1,0,""],"countdown":["Countdown","real","",2,1,0,""],"the-chase":["The Chase","real","",2,1,0,""],"ben-holly-s-little-kingdom":["Ben & Holly's Little Kingdom","kids","",2,0,1,""],"rastamouse":["Rastamouse","kids","",2,0,1,""],"the-smurfs":["The Smurfs","toon","",2,1,0,""],"the-amazing-world-of-gumball":["The Amazing World of Gumball","toon","",2,1,0,""],"oggy-and-the-cockroaches":["Oggy and the Cockroaches","toon","",2,1,0,""],"daredevil-born-again":["Daredevil: Born Again","hero","",2,1,0,""],"smiling-friends":["Smiling Friends","toon","",2,1,0,""],"regular-show":["Regular Show","toon","",2,1,0,""],"clash-a-rama":["Clash-A-Rama!","toon","",2,1,0,""],"lanterns":["Lanterns","hero","",2,1,0,""],"pat-mat":["Pat & Mat","kids","",2,0,1,""],"adventure-time":["Adventure Time","toon","",2,1,0,""],"deal-or-no-deal":["Deal or No Deal","real","",2,1,0,""],"dexter-new-blood":["Dexter: New Blood","drama","",2,1,0,""],"rick-and-morty":["Rick and Morty","toon","",2,1,0,""],"two-and-a-half-men":["Two and a Half Men","comedy","",2,1,0,""],"the-pink-panther":["The Pink Panther","toon","",2,1,0,""],"community":["Community","comedy","",2,1,0,""],"the-end-of-the-f-ing-world":["The End of the F***ing World","drama comedy","",2,1,0,""],"the-punisher":["The Punisher","hero","",2,1,0,""],"daredevil":["Daredevil","hero","",2,1,0,""],"the-queen-s-gambit":["The Queen's Gambit","drama","",2,1,0,""],"scooby-doo-where-are-you":["Scooby-Doo, Where Are You!","toon","",2,1,0,""],"chainsaw-man":["Chainsaw Man","anime","",2,1,0,""],"black-mirror":["Black Mirror","scifi","",2,1,0,""],"ted-lasso":["Ted Lasso","comedy","",2,1,0,""],"squid-game":["Squid Game","drama","",2,1,0,""],"house-of-the-dragon":["House of the Dragon","scifi","",2,1,0,""],"son-of-a-donkey":["Son of a Donkey","comedy","",2,1,0,""],"house":["House","drama","",2,1,0,""],"you-ve-been-framed":["You've Been Framed!","real","",2,1,0,""],"a-series-of-unfortunate-events":["A Series of Unfortunate Events","scifi","",2,1,0,""],"snowfall":["Snowfall","drama","",2,1,0,""],"in-the-night-garden":["In the Night Garden","kids","",2,0,1,""],"horrid-henry":["Horrid Henry","toon","",2,1,0,""],"lego-ninjago":["LEGO Ninjago","toon","",2,1,0,""],"pokemon":["Pokémon","anime","",2,1,0,""],"looney-tunes":["Looney Tunes","toon","",2,1,0,""],"octonauts":["Octonauts","kids","",2,0,1,""],"baki":["Baki","anime","",2,1,0,""],"the-umbrella-academy":["The Umbrella Academy","hero","",2,1,0,""],"young-sheldon":["Young Sheldon","comedy","",2,1,0,""],"doctor-who":["Doctor Who","scifi","",2,1,0,""],"the-bear":["The Bear","drama","",2,1,0,""],"the-big-bang-theory":["The Big Bang Theory","comedy","",2,1,0,""],"loki":["Loki","hero","",2,1,0,""],"thomas-friends":["Thomas & Friends","kids","",2,0,1,""],"stranger-things":["Stranger Things","scifi","",2,1,0,""],"orb-on-the-movements-of-the-earth":["Orb: On the Movements of the Earth","anime","",2,1,0,""],"the-promised-neverland":["The Promised Neverland","anime","",2,1,0,""],"the-last-of-us":["The Last of Us","scifi","",2,1,0,""],"tree-fu-tom":["Tree Fu Tom","kids","",2,0,1,""],"the-walking-dead":["The Walking Dead","scifi","",2,1,0,""],"peacemaker":["Peacemaker","hero","",2,1,0,""],"suits":["Suits","drama","",2,1,0,""],"the-witcher":["The Witcher","scifi","",2,1,0,""],"friends":["Friends","comedy","",2,1,0,""],"fallout":["Fallout","scifi","",2,1,0,""],"gen-v":["Gen V","hero","",2,1,0,""],"teenage-mutant-ninja-turtles":["Teenage Mutant Ninja Turtles","toon","",2,1,0,""],"the-good-place":["The Good Place","comedy","",2,1,0,""],"ninja-warrior-uk":["Ninja Warrior UK","real","",2,1,0,""],"reacher":["Reacher","drama","",2,1,0,""],"wandavision":["WandaVision","hero","",2,1,0,""],"my-hero-academia":["My Hero Academia","anime","",2,1,0,""],"south-park":["South Park","toon","",2,1,0,""],"dexter-original-sin":["Dexter: Original Sin","drama","",2,1,0,""],"postman-pat":["Postman Pat","kids","",2,0,1,""],"bob-the-builder":["Bob the Builder","kids","",2,0,1,""],"teletubbies":["Teletubbies","kids","",2,0,1,""],"shameless-us":["Shameless (US)","drama","",2,1,0,""],"what-if":["What If...?","hero toon","",2,1,0,""],"lucifer":["Lucifer","scifi","",2,1,0,""],"raa-raa-the-noisy-lion":["Raa Raa the Noisy Lion","kids","",2,0,1,""],"the-seven-deadly-sins":["The Seven Deadly Sins","anime","",2,1,0,""],"dreamworks-dragons":["DreamWorks Dragons","toon","",2,1,0,""],"to-be-hero-x":["To Be Hero X","anime","",2,1,0,""],"13-reasons-why":["13 Reasons Why","drama","",2,1,0,""],"from":["From","scifi","",2,1,0,""],"numberblocks":["Numberblocks","kids","",2,0,1,""],"the-vampire-diaries":["The Vampire Diaries","scifi","",2,1,0,""],"alphablocks":["Alphablocks","kids","",2,0,1,""],"numberjacks":["Numberjacks","kids","",2,0,1,""],"charlie-and-lola":["Charlie and Lola","kids","",2,0,1,""],"timmy-time":["Timmy Time","kids","",2,0,1,""],"paw-patrol":["Paw Patrol","kids","",2,0,1,""],"sherlock":["Sherlock","drama","",2,1,0,""],"lupin":["Lupin","drama","",2,1,0,""],"the-walking-dead-the-ones-who-live":["The Walking Dead: The Ones Who Live","scifi","",2,1,0,""],"gotham":["Gotham","hero","",2,1,0,""],"kaiju-no-8":["Kaiju No. 8","anime","",2,1,0,""],"one-punch-man":["One-Punch Man","anime","",2,1,0,""],"monster":["Monster","anime","",2,1,0,""],"hey-duggee":["Hey Duggee","kids","",2,0,1,""],"something-special":["Something Special","kids","",2,0,1,""],"jojo-s-bizarre-adventure":["JoJo's Bizarre Adventure","anime","",2,1,0,""],"waybuloo":["Waybuloo","kids","",2,0,1,""],"zingzillas":["ZingZillas","kids","",2,0,1,""],"lord-of-mysteries":["Lord of Mysteries","anime","",2,1,0,""],"fear-the-walking-dead":["Fear the Walking Dead","scifi","",2,1,0,""],"riverdale":["Riverdale","drama","",2,1,0,""],"hell-s-paradise":["Hell's Paradise","anime","",2,1,0,""],"modern-family":["Modern Family","comedy","",2,1,0,""],"beast-games":["Beast Games","real","",2,1,0,""],"psycho-pass":["Psycho-Pass","anime","",2,1,0,""],"the-falcon-and-the-winter-soldier":["The Falcon and the Winter Soldier","hero","",2,1,0,""],"mister-maker":["Mister Maker","kids","",2,0,1,""],"the-walking-dead-dead-city":["The Walking Dead: Dead City","scifi","",2,1,0,""],"ms-marvel":["Ms. Marvel","hero","",2,1,0,""],"sex-education":["Sex Education","drama comedy","",2,1,0,""],"eastenders":["EastEnders","drama","",2,1,0,""],"high-school-dxd":["High School DxD","anime","",2,1,0,""],"one-piece":["One Piece","anime","",2,1,0,""],"bodies":["Bodies","drama","",2,1,0,""]},"s":{"attack-on-titan":9.9,"game-of-thrones":9.9,"hunter-x-hunter":9.7,"breaking-bad":9.7,"invincible":9.4,"fullmetal-alchemist-brotherhood":9.3,"tom-and-jerry":9.3,"peaky-blinders":9,"a-knight-of-the-seven-kingdoms":9,"planet-earth":9,"planet-earth-iii":9,"planet-earth-ii":9,"prison-break":8.9,"money-heist":8.8,"death-note":8.9,"vinland-saga":8.9,"dexter":8.8,"dexter-resurrection":8.8,"the-penguin":8.7,"the-last-kingdom":8.7,"shogun":8.7,"severance":8.7,"demon-slayer":8.6,"cyberpunk-edgerunners":8.6,"arcane":8.5,"takopi-s-original-sin":8.5,"the-boys":8.5,"power-rangers":8.5,"kitchen-nightmares":8.4,"hell-s-kitchen":8.4,"jujutsu-kaisen":8.2,"pingu":8.5,"misfits":8,"ben-10":8.1,"mr-bean-the-animated-series":8,"the-garfield-show":8,"grandpa-in-my-pocket":10,"peppa-pig":10,"after-life":8,"britain-s-got-talent":8,"countdown":8,"the-chase":8,"ben-holly-s-little-kingdom":8,"rastamouse":8,"the-smurfs":8,"the-amazing-world-of-gumball":8,"oggy-and-the-cockroaches":8,"daredevil-born-again":8,"smiling-friends":8,"regular-show":8,"clash-a-rama":8,"lanterns":7.6,"pat-mat":7.5,"adventure-time":7.5,"deal-or-no-deal":7.5,"dexter-new-blood":7.5,"rick-and-morty":7.5,"two-and-a-half-men":7.5,"the-pink-panther":7.5,"community":7.5,"the-end-of-the-f-ing-world":7.5,"the-punisher":7.7,"daredevil":7.5,"the-queen-s-gambit":7.5,"scooby-doo-where-are-you":7.5,"chainsaw-man":7,"black-mirror":7,"ted-lasso":7,"squid-game":7.1,"house-of-the-dragon":7.2,"son-of-a-donkey":7,"house":7,"you-ve-been-framed":7,"a-series-of-unfortunate-events":7,"snowfall":7,"in-the-night-garden":7,"horrid-henry":7,"lego-ninjago":7,"pokemon":7,"looney-tunes":7,"octonauts":7,"baki":6.7,"the-umbrella-academy":6.6,"young-sheldon":6.5,"doctor-who":6.5,"the-bear":6.5,"the-big-bang-theory":6.5,"loki":6.5,"thomas-friends":6.5,"stranger-things":6.1,"orb-on-the-movements-of-the-earth":6,"the-promised-neverland":6,"the-last-of-us":6,"tree-fu-tom":6,"the-walking-dead":6,"peacemaker":6,"suits":6,"the-witcher":6,"friends":6,"fallout":6,"gen-v":6,"teenage-mutant-ninja-turtles":6,"the-good-place":5.5,"ninja-warrior-uk":5.5,"reacher":5.5,"wandavision":5.5,"my-hero-academia":5.5,"south-park":5.5,"dexter-original-sin":5,"postman-pat":5,"bob-the-builder":5,"teletubbies":5,"shameless-us":5,"what-if":5,"lucifer":5,"raa-raa-the-noisy-lion":5,"the-seven-deadly-sins":5,"dreamworks-dragons":5,"to-be-hero-x":5,"13-reasons-why":4.5,"from":4.5,"numberblocks":5,"the-vampire-diaries":4.5,"alphablocks":5,"numberjacks":4,"charlie-and-lola":4,"timmy-time":4,"paw-patrol":4,"sherlock":4,"lupin":2,"the-walking-dead-the-ones-who-live":4,"gotham":4,"kaiju-no-8":4,"one-punch-man":4,"monster":4,"hey-duggee":4,"something-special":4,"jojo-s-bizarre-adventure":4,"waybuloo":3.5,"zingzillas":3.5,"lord-of-mysteries":3.5,"fear-the-walking-dead":3,"riverdale":3,"hell-s-paradise":3,"modern-family":3,"beast-games":3,"psycho-pass":2.5,"the-falcon-and-the-winter-soldier":2.5,"mister-maker":4,"the-walking-dead-dead-city":2,"ms-marvel":1.5,"sex-education":1,"eastenders":1,"high-school-dxd":1,"one-piece":1,"bodies":0.5},"f":{"attack-on-titan":{"y":2013,"e":89,"m":2326,"r":8.9,"c":"NHK"},"game-of-thrones":{"y":2011,"e":73,"m":4476,"r":8.9,"c":"HBO"},"hunter-x-hunter":{"y":2011,"e":148,"m":3715,"r":8.6,"c":"NTV"},"breaking-bad":{"y":2008,"e":62,"m":3720,"r":9.2,"c":"AMC"},"invincible":{"y":2021,"e":32,"m":1576,"r":8,"c":"Prime Video"},"fullmetal-alchemist-brotherhood":{"y":2009,"e":64,"m":1600,"r":7.8,"c":"TBS"},"tom-and-jerry":{"y":1940},"peaky-blinders":{"y":2013,"e":36,"m":2185,"r":8.5,"c":"BBC"},"a-knight-of-the-seven-kingdoms":{"y":2026,"e":6,"m":219,"r":8.2,"c":"HBO"},"planet-earth":{"y":2006,"e":11,"m":660,"r":8.8,"c":"BBC"},"planet-earth-iii":{"y":2023,"e":8,"m":480,"r":9.3,"c":"BBC"},"planet-earth-ii":{"y":2016,"e":6,"m":360,"r":8.9,"c":"BBC"},"prison-break":{"y":2005,"e":88,"m":5280,"r":8.2,"c":"Fox"},"money-heist":{"y":2017,"e":41,"m":2441,"r":8,"c":"Netflix"},"death-note":{"y":2006,"e":37,"m":1110,"r":8.8,"c":"NTV"},"vinland-saga":{"y":2019,"e":48,"m":1440,"r":8,"c":"NHK"},"dexter":{"y":2006,"e":96,"m":5760,"r":8.4,"c":"Showtime"},"dexter-resurrection":{"y":2025,"e":19,"m":1009,"r":8.4,"c":"Paramount+"},"the-penguin":{"y":2024,"e":8,"m":505,"r":8.1,"c":"HBO"},"the-last-kingdom":{"y":2015,"e":46,"m":2610,"r":8.2,"c":"Netflix"},"shogun":{"y":2024,"e":10,"m":585,"r":8.5,"c":"Hulu"},"severance":{"y":2022,"e":19,"m":927,"r":7.7,"c":"Apple TV"},"demon-slayer":{"y":2019,"e":63,"m":1984,"r":7.9,"c":"Fuji TV"},"cyberpunk-edgerunners":{"y":2022,"e":20,"m":524,"r":7.4,"c":"Netflix"},"arcane":{"y":2021,"e":18,"m":743,"r":8.5,"c":"Netflix"},"takopi-s-original-sin":{"y":2025,"e":6,"m":157,"c":"TBS"},"the-boys":{"y":2019,"e":40,"m":2502,"r":8.3,"c":"Prime Video"},"power-rangers":{"y":1993,"e":974,"m":25191,"r":6.5,"c":"Fox"},"kitchen-nightmares":{"y":2007,"e":125,"m":7512,"r":7.3,"c":"Fox"},"hell-s-kitchen":{"y":2005,"e":387,"m":23327,"r":6.8,"c":"Fox"},"jujutsu-kaisen":{"y":2020,"e":59,"m":1770,"r":7.6,"c":"MBS"},"pingu":{"y":1990,"e":155,"m":775,"r":4.7,"c":"CBeebies"},"misfits":{"y":2009,"e":36,"m":2160,"r":7.8,"c":"E4"},"ben-10":{"y":2005,"e":49,"m":1470,"r":6.6,"c":"Cartoon Network"},"mr-bean-the-animated-series":{"y":2002,"e":180,"m":2696,"r":6.6,"c":"CITV"},"the-garfield-show":{"y":2008,"e":156,"m":1872,"r":7.6,"c":"Cartoon Network"},"grandpa-in-my-pocket":{"y":2009,"e":65,"m":780,"c":"CBeebies"},"peppa-pig":{"y":2004,"e":453,"m":3277,"r":4.9,"c":"Channel 5"},"after-life":{"y":2019,"e":18,"m":511,"r":7.9,"c":"Netflix"},"britain-s-got-talent":{"y":2007,"e":304,"m":35645,"r":6.8,"c":"ITV"},"countdown":{"y":1982,"e":8701,"m":367090,"r":6.6,"c":"Channel 4"},"the-chase":{"y":2009,"e":2081,"m":124850,"r":6.9,"c":"ITV"},"ben-holly-s-little-kingdom":{"y":2009,"e":104,"m":1371,"r":4.5,"c":"Channel 5"},"rastamouse":{"y":2011,"e":57,"m":570,"c":"CBeebies"},"the-smurfs":{"y":1981,"e":421,"m":11271,"r":6.8,"c":"NBC"},"the-amazing-world-of-gumball":{"y":2011,"e":240,"m":3109,"r":8,"c":"Cartoon Network"},"oggy-and-the-cockroaches":{"y":1998,"e":527,"m":4958,"r":7.6,"c":"Gulli"},"daredevil-born-again":{"y":2025,"e":17,"m":818,"r":7.5,"c":"Disney+"},"smiling-friends":{"y":2020,"e":27,"m":405,"r":7.5,"c":"Adult Swim"},"regular-show":{"y":2010,"e":246,"m":3705,"r":7.7,"c":"Cartoon Network"},"clash-a-rama":{"y":2016,"c":"YouTube"},"lanterns":{"y":2026,"e":8,"m":480,"r":7.1,"c":"HBO"},"pat-mat":{"y":1976,"e":51,"m":397,"r":5.8,"c":"Czechoslovak Television"},"adventure-time":{"y":2010,"e":278,"m":4215,"r":7.8,"c":"Cartoon Network"},"deal-or-no-deal":{"y":2005,"e":157,"m":9410,"c":"Channel 4"},"dexter-new-blood":{"y":2021,"e":10,"m":600,"r":7.6,"c":"Showtime"},"rick-and-morty":{"y":2013,"e":91,"m":2724,"r":8.7,"c":"Adult Swim"},"two-and-a-half-men":{"y":2003,"e":262,"m":7860,"r":6.7,"c":"CBS"},"the-pink-panther":{"y":1964,"e":124,"m":744,"r":7.7,"c":"NBC"},"community":{"y":2009,"e":110,"m":3300,"r":8.3,"c":"NBC"},"the-end-of-the-f-ing-world":{"y":2017,"e":16,"m":342,"r":7.7,"c":"Channel 4"},"the-punisher":{"y":2017,"e":26,"m":1413,"r":8.3,"c":"Netflix"},"daredevil":{"y":2015,"e":39,"m":2160,"r":8.4,"c":"Netflix"},"the-queen-s-gambit":{"y":2020,"e":7,"m":395,"r":8.5,"c":"Netflix"},"scooby-doo-where-are-you":{"y":1969},"chainsaw-man":{"y":2022,"e":12,"m":289,"r":7.8,"c":"TV Tokyo"},"black-mirror":{"y":2011,"e":32,"m":1995,"r":8.4,"c":"Netflix"},"ted-lasso":{"y":2020,"e":44,"m":1906,"r":8.1,"c":"Apple TV"},"squid-game":{"y":2021,"e":22,"m":1287,"r":7.9,"c":"Netflix"},"house-of-the-dragon":{"y":2022,"e":26,"m":1728,"r":7.6,"c":"HBO"},"son-of-a-donkey":{"y":2025,"e":6,"m":140,"r":5.3,"c":"Netflix"},"house":{"y":2004,"e":176,"m":10620,"r":8.7,"c":"Fox"},"you-ve-been-framed":{"y":1990,"e":472,"m":14250,"c":"ITV"},"a-series-of-unfortunate-events":{"y":2017,"e":25,"m":1409,"r":7.3,"c":"Netflix"},"snowfall":{"y":2017,"e":60,"m":3822,"r":8,"c":"FX"},"in-the-night-garden":{"y":2007,"e":100,"m":3000,"c":"CBeebies"},"horrid-henry":{"y":2006,"e":250,"m":3750,"c":"CITV"},"lego-ninjago":{"y":2011,"e":210,"m":6300,"r":6.8,"c":"Cartoon Network"},"pokemon":{"y":1997,"e":1220,"m":29896,"r":7.4,"c":"TV Tokyo"},"looney-tunes":{"y":1930,"e":1042,"m":7294,"r":8.5,"c":"ABC"},"octonauts":{"y":2010,"e":121,"m":1350,"c":"CBeebies"},"baki":{"y":2018,"e":39,"m":938,"r":6.7,"c":"Netflix"},"the-umbrella-academy":{"y":2019,"e":36,"m":1852,"r":7.9,"c":"Netflix"},"young-sheldon":{"y":2017,"e":141,"m":4230,"r":7.4,"c":"CBS"},"doctor-who":{"y":2005,"e":153,"m":7360,"r":8.3,"c":"BBC"},"the-bear":{"y":2022,"e":46,"m":1600,"r":7.3,"c":"Hulu"},"the-big-bang-theory":{"y":2007,"e":279,"m":8370,"r":8,"c":"CBS"},"loki":{"y":2021,"e":12,"m":594,"r":8.1,"c":"Disney+"},"thomas-friends":{"y":1984,"e":512,"m":4792,"r":7.6,"c":"Channel 5"},"stranger-things":{"y":2016,"e":42,"m":2714,"r":8.4,"c":"Netflix"},"orb-on-the-movements-of-the-earth":{"y":2024,"e":25,"m":745,"r":6.3,"c":"NHK"},"the-promised-neverland":{"y":2019,"e":23,"m":575,"r":7.5,"c":"Fuji TV"},"the-last-of-us":{"y":2023,"e":16,"m":968,"r":7.9,"c":"HBO"},"tree-fu-tom":{"y":2012,"e":85,"m":2080,"c":"CBeebies"},"the-walking-dead":{"y":2010,"e":177,"m":10962,"r":7.9,"c":"AMC"},"peacemaker":{"y":2022,"e":16,"m":681,"r":7.8,"c":"HBO Max"},"suits":{"y":2011,"e":134,"m":8040,"r":8.1,"c":"USA Network"},"the-witcher":{"y":2019,"e":32,"m":1808,"r":7.8,"c":"Netflix"},"friends":{"y":1994,"e":236,"m":7080,"r":8.5,"c":"NBC"},"fallout":{"y":2024,"e":16,"m":914,"r":7.9,"c":"Prime Video"},"gen-v":{"y":2023,"e":16,"m":755,"r":7.3,"c":"Prime Video"},"teenage-mutant-ninja-turtles":{"y":2012,"e":124,"m":3680,"r":6.7,"c":"Nickelodeon"},"the-good-place":{"y":2016,"e":52,"m":1605,"r":7.6,"c":"NBC"},"ninja-warrior-uk":{"y":2015,"e":48,"m":2880,"c":"ITV"},"reacher":{"y":2022,"e":32,"m":1544,"r":8.1,"c":"Prime Video"},"wandavision":{"y":2021,"e":9,"m":321,"r":7.6,"c":"Disney+"},"my-hero-academia":{"y":2016,"e":170,"m":4250,"r":7.5,"c":"MBS"},"south-park":{"y":1997,"e":335,"m":10110,"r":8.3,"c":"Comedy Central"},"dexter-original-sin":{"y":2024,"e":10,"m":503,"r":7.9,"c":"Paramount+"},"postman-pat":{"y":1981,"e":184,"m":2760,"c":"CBeebies"},"bob-the-builder":{"y":1999,"e":250,"m":2500,"r":6.8,"c":"BBC"},"teletubbies":{"y":1997,"e":336,"m":8400,"c":"BBC"},"shameless-us":{"y":2011,"e":134,"m":8040,"r":8.4,"c":"Showtime"},"what-if":{"y":2021,"e":26,"m":800,"r":7.2,"c":"Disney+"},"lucifer":{"y":2016,"e":93,"m":5373,"r":8.3,"c":"Netflix"},"raa-raa-the-noisy-lion":{"y":2011,"e":78,"m":780,"c":"CBeebies"},"the-seven-deadly-sins":{"y":2014,"e":96,"m":2397,"r":7.7,"c":"TV Tokyo"},"dreamworks-dragons":{"y":2012,"e":40,"m":1200,"r":7.9,"c":"Cartoon Network"},"to-be-hero-x":{"y":2025,"e":24,"m":576,"r":7.3,"c":"Fuji TV"},"13-reasons-why":{"y":2017,"e":49,"m":2868,"r":7.1,"c":"Netflix"},"from":{"y":2022,"e":40,"m":2050,"r":7.8,"c":"MGM+"},"numberblocks":{"y":2017,"e":185,"m":925,"r":5.4,"c":"CBeebies"},"the-vampire-diaries":{"y":2009,"e":171,"m":10260,"r":7.9,"c":"The CW"},"alphablocks":{"y":2010,"e":121,"m":553,"r":5.2,"c":"CBeebies"},"numberjacks":{"y":2006,"e":65,"m":975,"c":"CBeebies"},"charlie-and-lola":{"y":2005,"e":78,"m":858,"c":"CBeebies"},"timmy-time":{"y":2009,"e":78,"m":780,"c":"CBeebies"},"paw-patrol":{"y":2013,"e":558,"m":12237,"r":6.2,"c":"TVO"},"sherlock":{"y":2010,"e":12,"m":1080,"r":8.9,"c":"BBC"},"lupin":{"y":2021,"e":25,"m":1143,"r":7.4,"c":"Netflix"},"the-walking-dead-the-ones-who-live":{"y":2024,"e":6,"m":441,"r":6.1,"c":"AMC"},"gotham":{"y":2014,"e":100,"m":5985,"r":7.7,"c":"Fox"},"kaiju-no-8":{"y":2024,"e":23,"m":669,"r":7.3,"c":"TV Tokyo"},"one-punch-man":{"y":2015,"e":36,"m":900,"r":8,"c":"TV Tokyo"},"monster":{"y":2004,"e":74,"m":1850,"r":8,"c":"NTV"},"hey-duggee":{"y":2014,"e":211,"m":1727,"r":5.2,"c":"CBeebies"},"something-special":{"y":2003,"e":194,"m":3924,"c":"CBeebies"},"jojo-s-bizarre-adventure":{"y":2012,"e":190,"m":4744,"r":7.8,"c":"Tokyo MX"},"waybuloo":{"y":2009,"e":150,"m":3000,"c":"CBeebies"},"zingzillas":{"y":2010,"e":104,"m":1785,"c":"CBeebies"},"lord-of-mysteries":{"y":2025,"e":13,"m":468,"c":"WeTV"},"fear-the-walking-dead":{"y":2015,"e":113,"m":6540,"r":7.6,"c":"AMC"},"riverdale":{"y":2017,"e":137,"m":8220,"r":6.5,"c":"The CW"},"hell-s-paradise":{"y":2023,"e":25,"m":750,"r":7.4,"c":"TV Tokyo"},"modern-family":{"y":2009,"e":250,"m":7501,"r":7.8,"c":"ABC"},"beast-games":{"y":2024,"e":27,"m":1460,"r":5.9,"c":"Prime Video"},"psycho-pass":{"y":2012,"e":41,"m":1305,"r":6.8,"c":"Fuji TV"},"the-falcon-and-the-winter-soldier":{"y":2021,"e":6,"m":302,"r":7.3,"c":"Disney+"},"mister-maker":{"y":2007,"e":60,"m":1200,"c":"CBeebies"},"the-walking-dead-dead-city":{"y":2023,"e":22,"m":1136,"r":7,"c":"AMC"},"ms-marvel":{"y":2022,"e":6,"m":275,"r":6.2,"c":"Disney+"},"sex-education":{"y":2019,"e":32,"m":1760,"r":7.8,"c":"Netflix"},"eastenders":{"y":1985,"e":7369,"m":218659,"r":6.8,"c":"BBC"},"high-school-dxd":{"y":2012,"e":48,"m":1200,"r":7.2,"c":"AT-X"},"one-piece":{"y":1999,"e":1180,"m":30603,"r":8.7,"c":"Fuji TV"},"bodies":{"y":2023,"e":8,"m":455,"r":7,"c":"Netflix"}},"d":{"attack-on-titan":"Goat show, goat writing, goat everything","game-of-thrones":"Would be number one if they didnt completely crash the plane and kill everyone on board with the last season, otherwise 10/10 show in every regard.","hunter-x-hunter":"great show not much to say","breaking-bad":"yeah","invincible":"great show, would be higher if the animation was good","fullmetal-alchemist-brotherhood":"Great show all around just wish the ending hit the same as the buildup","tom-and-jerry":"one of the greatest shows of all time","peaky-blinders":"Great show","a-knight-of-the-seven-kingdoms":"Great show","prison-break":"Season 1 of Prison Break is the greatest first season oat, quickly falls off afterwards tho","money-heist":"Great first season but each season is worse than the previous one","death-note":"My first 'proper' anime and still one of the best","vinland-saga":"really good season 2 lets season 1 down a bit tho","dexter":"great show, falls off after s4 tho","dexter-resurrection":"great show","the-penguin":"very surprised by the writing in this show especially the characters","the-last-kingdom":"Great show","shogun":"good show, didnt like the ending tho","severance":"cool show","demon-slayer":"great show","cyberpunk-edgerunners":"really good first season, good but slightly worse second season","arcane":"great show","takopi-s-original-sin":"great show","the-boys":"Really good 1st and 2nd season , good 3rd but s4 and s5 are doo doo","jujutsu-kaisen":"great show","pingu":"goated","misfits":"good show but falls off when the irish lightskin guy leaves","ben-10":"W nostalgia","mr-bean-the-animated-series":"great show","the-garfield-show":"super nostalgic and good show","grandpa-in-my-pocket":"great show","peppa-pig":"great show","after-life":"good comedy","britain-s-got-talent":"fun show","daredevil-born-again":"good show, imo better than og daredevil","clash-a-rama":"much better than the gameplay","lanterns":"good show apart from *that* decision  in the final ep","pat-mat":"watched this a lot when i was a kid","dexter-new-blood":"good but ending makes no sense and lets it down","rick-and-morty":"good but slowly falls off over seasons","the-pink-panther":"goated","community":"good show but falls off over time","the-end-of-the-f-ing-world":"good show","the-punisher":"good show","chainsaw-man":"good, movie is much better than all of s1","black-mirror":"good but i only watched maybe 10 or so episodes","ted-lasso":"good comedy","squid-game":"Great Season 1 but season 2 and 3 are trash","house-of-the-dragon":"good show but its carried by the GOT universe, on its own its not very good","house":"only watched 1 ep and it was aight","you-ve-been-framed":"the og try not to laugh","a-series-of-unfortunate-events":"good show","snowfall":"only watched first 9 ep but they were good","baki":"we just watch it for the memes lol","the-umbrella-academy":"good first 2 (or 3?) seasons but quickly falls off","doctor-who":"kind of just slop","the-bear":"not bad but i only watched up to season 3and didnt finish it","the-big-bang-theory":"good comedy","loki":"Good first season, didnt watch the second one","stranger-things":"very good first 2 seasons, 3 was aight, 4 had its moments but 5 was ahhhh","orb-on-the-movements-of-the-earth":"watched a few episodes, not that interested","the-promised-neverland":"Season 1 was a 9.5/10 , season 2 was a 1/10 therefore, its here","the-last-of-us":"Season 1 was amazing but season 2 was not","the-walking-dead":"Really good show at first but by season 8 you just watch it cause you know the characters","suits":"meh","the-witcher":"only watched season 1 it was ok","friends":"decent comedy","fallout":"watched s1 but left it there","gen-v":"the boys but a lot worse","the-good-place":"decent comedy","reacher":"watched s1, not that interesting","wandavision":"midmidmidmid","my-hero-academia":"watched first 7 epsidoes, they were decent","south-park":"watched a few episodes they were ok","dexter-original-sin":"watched 1 ep, cba to get used to all the new actors","shameless-us":"background show, although the early seasons werent bad","what-if":"first season was good its the only one i watched tbh","lucifer":"meh","13-reasons-why":"first season good everything else bad","from":"was only fun to watch with friends cause we would make fun of it","the-vampire-diaries":"background show","sherlock":"watched first ep, didnt like","lupin":"bad","the-walking-dead-the-ones-who-live":"didnt finish but yeah its not the best","gotham":"watched quite a bit of this show back in the day but it was ahh","kaiju-no-8":"ok first season but that didnt convince me enough to watch the second","one-punch-man":"a shame cause this would be at least a 9/10 if they could actually animate season 3","monster":"watched the first 10 or  so eps, started out good but quickly lost steam","jojo-s-bizarre-adventure":"not for me although i wouldnt mind giving it another shot","lord-of-mysteries":"only watched the first ep, too confusing","fear-the-walking-dead":"background show","riverdale":"starts of ok but quickly gets very boring","hell-s-paradise":"not good","the-falcon-and-the-winter-soldier":"boring","the-walking-dead-dead-city":"only watched 1 ep, boring show","ms-marvel":"watched a few episodes, super dead show","sex-education":"idk why i ever watched this","high-school-dxd":"dont ask why i watched this (i was 13)","one-piece":"watched 1 ep","bodies":"worst show oat"},"w":{"attack-on-titan":"around 2021 (when season 4 had a few eps aired)","game-of-thrones":"september 2023","hunter-x-hunter":"2025","breaking-bad":"2022-2023?","invincible":"2021","fullmetal-alchemist-brotherhood":"Summer 2026","tom-and-jerry":"a kid","peaky-blinders":"2022-2023","a-knight-of-the-seven-kingdoms":"as it was airing","prison-break":"sep 2020","money-heist":"2021","death-note":"dec 2020","vinland-saga":"Around March 2025","dexter":"April 2025","dexter-resurrection":"when it came out","the-penguin":"2024 or later","the-last-kingdom":"2023","shogun":"2024 or later","severance":"April 2025","demon-slayer":"2025","cyberpunk-edgerunners":"summer 2026","arcane":"Around Christmas 2024","takopi-s-original-sin":"2025 or later","the-boys":"2021","power-rangers":"a kid","jujutsu-kaisen":"2026 jan","pingu":"a kid","misfits":"2021-2022","ben-10":"a kid","mr-bean-the-animated-series":"a kid","the-garfield-show":"a kid","grandpa-in-my-pocket":"a kid","peppa-pig":"a kid","after-life":"2021","britain-s-got-talent":"a kid","countdown":"a kid","the-chase":"a kid","ben-holly-s-little-kingdom":"a  kid","rastamouse":"a kid","the-smurfs":"a kid","the-amazing-world-of-gumball":"a kid","oggy-and-the-cockroaches":"a kid","daredevil-born-again":"2025 or later","smiling-friends":"2023","regular-show":"By August 2025","clash-a-rama":"August 2025","lanterns":"September 2026","pat-mat":"a kid","adventure-time":"a kid","deal-or-no-deal":"a kid","dexter-new-blood":"2025","rick-and-morty":"2021","two-and-a-half-men":"a kid","the-pink-panther":"a kid","community":"2022","the-end-of-the-f-ing-world":"2021","the-punisher":"2021","daredevil":"2025","the-queen-s-gambit":"2021","scooby-doo-where-are-you":"a kid","chainsaw-man":"2025","black-mirror":"2021","ted-lasso":"May or June 2025","squid-game":"2021","house-of-the-dragon":"dec 2023","son-of-a-donkey":"November 2025","house":"2025","you-ve-been-framed":"a kid","a-series-of-unfortunate-events":"a kid","snowfall":"2026","in-the-night-garden":"a kid","horrid-henry":"a kid","lego-ninjago":"a kid","pokemon":"As a kid","looney-tunes":"a kid","octonauts":"a kid","baki":"2026","the-umbrella-academy":"2022?","young-sheldon":"a kid","doctor-who":"2020","the-bear":"oct 2024","the-big-bang-theory":"sep 2021","loki":"2021","thomas-friends":"a kid","stranger-things":"2018?","orb-on-the-movements-of-the-earth":"January 2026","the-promised-neverland":"2021","the-last-of-us":"2023","tree-fu-tom":"a kid","the-walking-dead":"2021","peacemaker":"By August 2025","suits":"2017?","the-witcher":"2021","friends":"2021","fallout":"2024 or later","gen-v":"2023","teenage-mutant-ninja-turtles":"a kid","the-good-place":"2021","ninja-warrior-uk":"a kid","reacher":"2022","wandavision":"2021","my-hero-academia":"2025","dexter-original-sin":"October 2025","postman-pat":"a kid","bob-the-builder":"a kid","teletubbies":"a kid","shameless-us":"2021","what-if":"2021","lucifer":"2022-2023","raa-raa-the-noisy-lion":"a kid","the-seven-deadly-sins":"a kid","dreamworks-dragons":"a kid","to-be-hero-x":"November 2025","13-reasons-why":"2021","from":"Around the end of 2024","numberblocks":"a kid","the-vampire-diaries":"2021","alphablocks":"a kid","numberjacks":"a kid","charlie-and-lola":"a kid","timmy-time":"a kid","paw-patrol":"a kid","sherlock":"January 2025","lupin":"2021","the-walking-dead-the-ones-who-live":"2024 or later","gotham":"2018?","kaiju-no-8":"2024 or later","one-punch-man":"2021","monster":"2025?","hey-duggee":"a kid","something-special":"a kid","jojo-s-bizarre-adventure":"2021-2025","waybuloo":"a kid","zingzillas":"a kid","lord-of-mysteries":"August 2025","fear-the-walking-dead":"2021","riverdale":"2021?","hell-s-paradise":"2025","beast-games":"By January 2026","the-falcon-and-the-winter-soldier":"2021","mister-maker":"a kid","the-walking-dead-dead-city":"2023","ms-marvel":"2022","sex-education":"2021","eastenders":"a kid","high-school-dxd":"2020","one-piece":"2025","bodies":"Around Christmas 2024"},"l":{"dexter":[{"n":"Dexter S4 characters","o":{"S":[["","6d3cc995a4c7.webp"],["","b884548888af.webp"],["","4940696efe6e.webp"],["","e829fd91fdca.webp"],["","f42a6a996995.webp"],["","5ed62b0926b5.webp"],["","e405032ce89f.webp"],["","1f56f6cf461e.webp"],["","0263f158edd0.webp"]],"A":[["","da80931e1869.webp"],["","0a6333a6c62a.webp"],["","a076c55cd281.webp"]],"B":[["","0bf50ec6898d.webp"],["","acda530acf0d.webp"],["","106baae51111.webp"],["","1d0c02460d77.webp"],["","4837c9c0d35c.webp"]],"C":[["","4b9b89b5a26d.webp"],["","b86fd9142d11.webp"],["","802dfdf5d848.webp"],["","cd81e052b52c.webp"],["","7db45d6826d5.webp"]],"D":[["","f74644b494bb.webp"],["","2633f63633c1.webp"],["","61ec23a195e5.webp"],["","1ac597d4b16c.webp"],["","2d31489e7436.webp"]],"E":[["","430a08a62fe0.webp"],["","d9f3d52dd663.webp"],["","f70050df8163.webp"]],"F":[["","cdfda20f0e08.webp"],["","6ff3ad9e6afc.webp"],["","bd30ec4207c8.webp"],["","3fbe325fa5e2.webp"]]}}],"fullmetal-alchemist-brotherhood":[{"n":"Characters","o":{"S":[["Edward Elric","1b935b340226.webp"],["Alphonse Elric","8b896e1a1983.webp"],["Roy Mustang","993495ee8829.webp"],["King Bradley","7ccb1149099c.webp"],["Van Hohenheim","5d513f83a254.webp"],["Scar","02517036e066.webp"],["Kimblee","e6c3d4a6d3a1.webp"],["Alex Armstrong","e967cc3d8378.webp"],["Maes Hughes","851802726625.webp"],["Father","dd9f6c28ecf5.webp"],["Olivier Armstrong","b13bb302d857.webp"],["Envy","7ae2e7b16d72.webp"],["Selim Bradley","3cc29bcbda0d.webp"],["Ling Yao","a50a78b3a891.webp"],["Winry Rockbell","6ce3cec766b2.webp"]],"A":[["Riza Hawkeye","2d49659d9b6a.webp"],["Buccaneer","a0bf190120f0.webp"],["Miles","2fe45a52d547.webp"],["Fu","7d317a25b409.webp"],["Barry the Chopper","6c7562506fba.webp"],["Gluttony","648b1bf54027.webp"],["Izumi Curtis","0574d2579b8d.webp"],["Jean Havoc","654e3121a040.webp"],["Lan Fan","c18a24efcb5d.webp"],["Lust","2b0e9e8edc43.webp"],["Dr. Marcoh","31d29d92378c.webp"]],"B":[["May Chang","a1643b47f8b6.webp"],["Gold Tooth Doctor","9133223a0598.webp"],["Shou Tucker","047572204629.webp"],["General Raven","e49ab2c8fdb1.webp"],["Greed","421145406b3f.webp"],["Grumman","4e998e2f66b8.webp"],["Darius","a5461b3223e9.webp"],["Jerso","287724ccf702.webp"],["Heinkel","da7f0ebf37f0.webp"],["Heymans Breda","9c758aba4342.webp"],["Pinako Rockbell","4219e15e477b.webp"],["Sig Curtis","93ec196bf4d1.webp"]],"C":[["Scar's master","761a0557b924.webp"],["Sheska","702e787dbfad.webp"],["Mrs. Bradley","9f24a8514143.webp"],["Scar's brother","134995ed80f2.webp"],["Denny Brosh","9fe880375008.webp"],["Rosé","a3422915c177.webp"],["Vato Falman","7fd54bc22eac.webp"],["Kain Fuery","a5c2ddea352a.webp"],["Maria Ross","e85f97ecd94d.webp"],["Nina Tucker","70bbd681bc21.webp"],["Slicer Brothers","5fe8f242264f.webp"],["Sloth","1c9c6d6c0a21.webp"]],"D":[["Elicia Hughes","d7c9ad6ee481.webp"],["Roa","d75b85f405b4.webp"],["Martel","cd7881e30359.webp"],["Dolcetto","3c183606bd5f.webp"],["Gracia Hughes","6910b0e05270.webp"],["Bido","8be179be0d6c.webp"],["Paninya","f93ae79db931.webp"],["Yoki","4c1251f75e6f.webp"]],"F":[["Father Cornello","b69a480f645f.webp"],["Zampano","760b1ffad972.webp"],["Garfiel","46ba59dced78.webp"],["Madame Christmas","8e656eb2353f.webp"],["Trisha Elric","d6c85bb440a2.webp"]]}}],"hunter-x-hunter":[{"n":"Characters","o":{"S":[["Leorio","40db94bb349d.webp"],["Meruem","a43e43aae95b.webp"],["Gon","326e0f3c3e7a.webp"],["Kurapika","9e7f08ef8fd5.webp"],["Killua","f25b15474518.webp"],["Hisoka","2a96bcbc10e8.webp"],["Netero","176d49a60e48.webp"],["Chrollo","3bd82c616942.webp"],["Uvogin","69a38af8f41a.webp"],["Razor","bbfef9f266a1.webp"],["Kite","bfa9e5e2752a.webp"],["Kite (reborn)","3df421112d4f.webp"],["Ikalgo","b9349bb7e333.webp"],["Shaiapouf","f282190e9227.webp"]],"A":[["Illumi","aa1f79288ace.webp"],["Komugi","04f93e460f28.webp"],["Hanzo","d150942d565e.webp"],["Nobunaga","466808d4b1d3.webp"],["Milluki","c94596ee6c6d.webp"],["Gotoh","cbf63993ffd9.webp"],["Canary","b7f73fd5725c.webp"],["Alluka","6b71345b3e1e.webp"],["Biscuit","5b24c823b05d.webp"],["Silva Zoldyck","3788a1ee234d.webp"],["Zeno Zoldyck","8bc2d4b6bfaa.webp"],["Genthru","10d9d2e9b9d1.webp"],["Neferpitou","93cf8410bbfc.webp"],["Youpi","3644e7fb9377.webp"],["Pariston","9419f7fa9757.webp"],["Meleoron","ca41ce425673.webp"],["Colt","74187b079838.webp"],["Ging","10cd91a68564.webp"],["Koala","d97ce9389604.webp"],["Morel","8112f2e5535b.webp"]],"B":[["Palm","21bde9bed382.webp"],["Wing","6c62c3d8266f.webp"],["Zepile","8582d8e0f3ea.webp"],["Zushi","c5f1d1f2d2ef.webp"],["Tonpa","2bf1755281b3.webp"],["Beans","78cf3076f8be.webp"],["Melody (Senritsu)","1f86a2fb6ad2.webp"],["Kikyo Zoldyck","96c05fe27ce3.webp"],["Kalluto","8bcf6906c211.webp"],["Shizuku","78c3551c16f2.webp"],["Machi","8d14747d9206.webp"],["Pakunoda","0bcc3f0da3a5.webp"],["Baise","1f2ea3ffb57f.webp"],["Neon Nostrade","0d0fb7e1abcd.webp"],["Asta","011710769b15.webp"],["Chimera Ant Queen","6b553c64aaa0.webp"],["Welfin","eaf423724506.webp"],["Peggy","4cc5d948dcb7.webp"],["Kurt","dd9a5454a471.webp"],["Cheetu","6181986928fa.webp"],["Rammot","dd49df05c241.webp"],["Leol","9c01098265fb.webp"],["Brother Ortho","60076404f048.webp"],["Sister Ortho","b51163dc496f.webp"],["Cheadle","c92ed9cd6de0.webp"],["Tsubone","ed39d16377f2.webp"]],"C":[["Knov","9fe19b391753.webp"],["Bodoro","07e255540796.webp"],["Johness","f93c285cdaaa.webp"],["Pokkle","6031c565b2a6.webp"],["Mito","567e41d90658.webp"],["Leroute","f7ccb7b29be2.webp"],["Ponzu","f5ac7cc6c60b.webp"],["Menchi","6de4586cbc19.webp"],["Satotz","baa2afbb6ce3.webp"],["Buhara","cddb3993cb0e.webp"],["Tsezguerra","28f17da22716.webp"],["Goreinu","9e1d4784befc.webp"],["Bloster","a572c876fa6f.webp"],["Zazan","205d12fd1cf9.webp"],["Yunju","398147b4ba6e.webp"],["Hina","0a1d515fb701.webp"],["Knuckle","c657e349df55.webp"],["Shoot","3ceadf5fd78d.webp"],["Mizaistom","a536e048d4cb.webp"]],"D":[["Captain","55fbf32d5137.webp"],["Kiriko","e775a21f0682.webp"],["Todo","a657e5828c6b.webp"],["Geretta","0fb7af6e85fb.webp"],["Bourbon","34d480748adb.webp"],["Battera","66927ae8c7cc.webp"],["Puhat","6e4ecaca234c.webp"],["Kazsule","cfa2abd97808.webp"],["Nickes","2e5c6012b92f.webp"],["Shidore","6772b28dfab9.webp"],["Reina","ee71f2b85b94.webp"],["Pike","ea6bf50f6e70.webp"],["Flutter","395067d2584a.webp"],["Octopus","6fd52a60c5c0.webp"],["Kanzai","9c4b65cf7cb6.webp"],["Piyon","c9ffb49e07ee.webp"],["Botobai","e8062f4bc5f1.webp"],["Amane","de01930dc256.webp"]],"E":[["Khara","2581ccc8b928.webp"],["Phinks","f6b3fea68bba.webp"],["Shalnark","2d00b279c96e.webp"],["Franklin","1637f2eb122e.webp"],["Feitan","81ea352c63b1.webp"],["Bonolenov","8e362025eac9.webp"],["Kortopi","1fda6777c932.webp"],["Worm","98587c6491a4.webp"],["Porcupine","90c0f02b0d00.webp"],["Owl","60a5279abf5c.webp"],["Rabid Dog","a39d73461c77.webp"],["Izunavi","ce4959830d45.webp"],["Leech","7ec464b13aac.webp"],["Light Nostrade","03648fc2ced9.webp"],["Squala","2ec14d9ad2cc.webp"],["Abengane","a80f1632402a.webp"],["Eta","0db8d827ac22.webp"],["Elena","21ca87100355.webp"],["Latarza","5f7b4120e862.webp"],["Binolt","7a1d5ac15be9.webp"],["Dwun","49b05673f82f.webp"],["Spin","76fcac243e6f.webp"],["Banana Kavaro","9bc5983c6044.webp"],["Monta","6e0660d2555b.webp"],["Podungo","0c3c289e1d2b.webp"],["Lin Koshi","30798c8982a8.webp"],["Haruna","b8bfd3ee214c.webp"],["Turtle","0030eff146f1.webp"],["Bihorn","3e1bbe9a0b43.webp"],["Mosquito","06d96d01c5b0.webp"],["Centipede","9a6d23937f49.webp"],["Pig","a555bfff85dd.webp"],["Ming's double","5fe3ff0d81df.webp"],["Bizeff","f7a5980a8346.webp"],["Ming Jol-ik","0b94d038a9fd.webp"]]}}]},"n":312,"at":1798731762}</script>
+<script>
+/* What the window and the online page both use: how the order turns into tiers, and cards that glide to a new place.
+   app.pyw serves this file as it is, and make_public.py puts it inside the online page. */
+const TIERS = [...'SABCDEF'], LINES = [9, 8, 7, 6, 5, 4], CUTS = [0, .05, .17, .37, .63, .83, .95, 1], FEWEST = 10;
+
+/* the tier a score stands for on its own: 9 and up is S, the 8s are A and so on, down to F for under 4 */
+const step = v => LINES.filter(x => v < x).length;
+
+/* Tiers, worked out from the order: a few in S and F, most of them in the middle. Scores move the lines between them.
+   Scores that disagree with the order are evened out: each run of them counts as its middle score, so the tiers never
+   jump back and forth. Number 1 is S unless its own score says less. l is the order, best first; score(id) is a number or null. */
+function tiersOf(l, score) {
+  const out = new Map(), n = l.length, runs = [];
+  if (n < FEWEST) return out;
+  const middle = a => { const b = [...a].sort((x, y) => x - y), m = b.length; return (b[m - 1 >> 1] + b[m >> 1]) / 2 };
+  const share = v => { const k = step(v), hi = k ? LINES[k - 1] : 10, lo = k < 6 ? LINES[k] : 0; return CUTS[k] + (CUTS[k + 1] - CUTS[k]) * (hi - v) / (hi - lo) };
+  l.forEach((id, i) => {
+    const v = score(id); if (v == null) return;
+    let r = {at: [i], v: [v]};
+    while (runs.length && middle(runs[runs.length - 1].v) < middle(r.v)) { const p = runs.pop(); r = {at: [...p.at, ...r.at], v: [...p.v, ...r.v]} }
+    runs.push(r);
+  });
+  const fix = [{x: score(l[0]) == null ? .5 : 0, q: 0, k: 0},
+    ...runs.flatMap(r => { const m = middle(r.v); return r.at.map(i => ({x: i + .5, q: share(m), k: step(m)})) }), {x: n, q: 1, k: 6}];
+  let j = 0;
+  l.forEach((id, i) => {
+    const x = i + .5; while (fix[j + 1].x < x) j++;
+    const a = fix[j], b = fix[j + 1], q = a.q + (b.q - a.q) * (x - a.x) / (b.x - a.x);
+    out.set(id, TIERS[b.x === x ? b.k : Math.max(a.k, Math.min(b.k, CUTS.slice(1, 7).filter(c => q > c).length))]);
+  });
+  return out;
+}
+
+/* A star list (the movies) has no places and no tiers. The order is the stars themselves, highest first, and A to Z when they are the same,
+   with those that have none yet at the end; make_public.py sorts the same way. The list is cut into a block for every whole number of
+   stars, and "?" for those without any. As long as nothing has stars there are no blocks. */
+const STEPS = ['10', '9', '8', '7', '6', '5', '4', '3', '2', '1', '0', '?'];
+const starStep = v => v == null ? '?' : String(Math.floor(v + 1e-6)), stepsOf = (l, score) => l.some(i => score(i) != null) ? new Map(l.map(i => [i, starStep(score(i))])) : new Map();
+const brief = v => String(+v.toFixed(1)), inStars = v => brief(v) + (v === 1 ? ' star' : ' stars');
+
+/* puts exactly these cards in the box, in this order. Only what is out of place is touched, so pictures never load twice. */
+function lay(box, cards) {
+  let at = box.firstElementChild;
+  for (const n of cards) {
+    if (n === at) at = at.nextElementSibling;
+    else if (at && n === at.nextElementSibling) { const x = at; at = n.nextElementSibling; x.remove() }
+    else box.insertBefore(n, at);
+  }
+  while (at) { const x = at; at = at.nextElementSibling; x.remove() }
+}
+
+/* Does change(), then lets every card that ended up somewhere else glide there from where it was. A card that comes from
+   far outside the screen fades in instead. Gives back where the cards are now, measured before they start to move. */
+const STILL = matchMedia('(prefers-reduced-motion:reduce)'), gliding = new Map();
+function slide(cards, change, {ms = 210, skip = null} = {}) {
+  const was = new Map(), now = new Map(), H = innerHeight, near = r => r.bottom > -40 && r.top < H + 40;
+  for (const n of cards()) was.set(n, n.getBoundingClientRect());
+  change();
+  for (const a of gliding.values()) a.cancel();
+  gliding.clear();
+  for (const n of cards()) now.set(n, n.getBoundingClientRect());
+  if (STILL.matches) return now;
+  for (const [n, b] of now) {
+    const a = was.get(n); if (n === skip || !b.width || !near(b) && !(a && near(a))) continue;
+    let how;
+    if (!a || !a.width || !near(a)) how = [{opacity: 0}, {opacity: 1}];
+    else {
+      const dx = a.left - b.left, dy = a.top - b.top, sx = a.width / b.width, sy = a.height / b.height, same = Math.abs(sx - 1) < .01 && Math.abs(sy - 1) < .2;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && same) continue;
+      how = [{transformOrigin: '0 0', transform: `translate(${dx}px,${dy}px)${same ? '' : ` scale(${sx},${sy})`}`}, {transformOrigin: '0 0', transform: 'none'}];
+    }
+    const m = n.animate(how, {duration: ms, easing: 'cubic-bezier(.22,.8,.26,1)'});
+    gliding.set(n, m); m.onfinish = () => { if (gliding.get(n) === m) gliding.delete(n) };
+  }
+  return now;
+}
+
+/* The Stats page, for the window and for the online page, like shared.js. drawStats(box, X) fills the box from the ranking. Every part
+   only shows up when there is enough to say, and only what changed is drawn again. X is what each of the two knows:
+     ids                                    the list to talk about, best first
+     name, score, tier, pic, groups         of one of them (groups: the keys of kinds)
+     said, when, fact, hours, inner         what they wrote, when they started, facts.json, hours on Steam, the tier lists inside
+     kinds, words, stats, tiers             names of the groups, words for one and more, "stats" from config.json, what each tier says
+       (in stats, for movies: makers, nonstop, long and out say things that are said another way for shows)
+     me, mine                               me: it says "I" and not "you"; mine: only they can see this
+     stars                                  true for a star list (the movies): nothing has a place, so its stars are shown instead, and tier says
+                                            which number of stars it belongs to. ids has all of them there, the ones without stars last.
+   Anything with data-open opens the page of that one, and X.open does that. */
+const drawStats = (() => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), num = n => Math.round(n).toLocaleString('en-GB'), one = n => n.toFixed(1);
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length, year = t => { const m = /\b(?:19|20)\d\d\b/.exec(t || ''); return m ? +m[0] : 0 }, by = (l, f) => { const m = new Map(); for (const i of l) for (const k of [f(i)].flat()) m.set(k, [...(m.get(k) || []), i]); return m };
+  /* small words that say nothing about a game or a show, and the ones that are in nearly every description */
+  const DULL = new Set(`a about after again all also always am an and any are as aswell at back be because been before being best-ever but by came can cant could did didnt do does doesnt done dont down each else etc even ever every few for from get gets give go goes going got had has have havent he her here him his how i id idk if im in into is isnt it its ive just kind know last less let like lot lots made make many may maybe me might mine more most much my need never no none not now of off on once one only or other our out over own pretty probably put quite rather really same say see she since so some something sort still such take than that thats the their them then there these they thing things think this those tho though through time times to too took try two u up ur us use used very w want was wasnt way we well went were what when where which while who why will wish with without wont would yeah years year yet you your youre game games play played player players playing plays show shows watch watched watching movie movies film films seen saw day days good`.split(' ')); DULL.delete('good');
+  let X, box = null, picked = null, tip = null;
+
+  const who = t => t.replace(/\{(\w+)\}/g, (_, w) => ({you: X.me ? 'I' : 'you', your: X.me ? 'my' : 'your', Your: X.me ? 'My' : 'Your'})[w]), title = (h, t = '') => `<h3>${esc(h)}</h3>${t ? `<p class="s-note">${esc(who(t))}</p>` : ''}`, many = n => `${num(n)} ${n === 1 ? X.words.game : X.words.games}`;
+  const scored = l => l.map(X.score).filter(v => v != null), average = l => { const s = scored(l); return s.length ? mean(s) : null }, star = v => v == null ? '' : `<b class="s-star">${one(v)}</b>`;
+  /* a picture that opens its page, with its number on it if there is one */
+  const pic = (i, no, cls = '') => `<button class="s-p ${cls}" data-open="${esc(i)}" data-tip="${esc(X.name(i))}" aria-label="${esc(X.name(i))}">${X.pic(i)}${no ? `<b class="no"${X.tier(i) ? ` data-t="${X.tier(i)}"` : ''}>${no}</b>` : ''}</button>`;
+  /* its place in the list, or its stars: short for on a picture, and in words */
+  const place = i => X.ids.indexOf(i) + 1, nr = i => !X.stars ? place(i) : X.score(i) == null ? '' : brief(X.score(i)), at = i => !X.stars ? 'Number ' + place(i) : X.score(i) == null ? 'Not rated yet' : inStars(X.score(i)), cuts = () => X.stars ? STEPS.slice(0, -1) : TIERS, cut = v => X.stars ? starStep(v) : TIERS[step(v)];
+
+  /* ---- the big numbers, and how the scores are spread. A bar can be clicked to see what is in it. */
+  const bin = v => Math.min(19, Math.floor(v * 2 + 1e-6)), span = b => b === 19 ? '9.5 to 10' : `${one(b / 2)} to ${one(b / 2 + .4)}`;
+  function top() {
+    const l = X.ids, s = scored(l), S = l.filter(i => X.tier(i) === 'S').length, words = l.reduce((n, i) => n + (X.said(i) || '').split(/\s+/).filter(Boolean).length, 0), h = l.reduce((n, i) => n + X.hours(i), 0), m = l.reduce((n, i) => n + (X.fact(i).m || 0), 0);
+    const inner = l.flatMap(X.inner), chars = inner.reduce((n, L) => n + Object.values(L.o).flat().length, 0), big = [[num(l.length), `${l.length === 1 ? X.words.game : X.words.games} ${!X.stars ? 'ranked' : X.words.playing === 'playing' ? 'played' : 'watched'}`]], full = X.stars ? s.filter(v => v === 10).length : 0;
+    if (X.stars && s.length && s.length < l.length) big.push([num(s.length), 'of them have stars']); if (s.length > 4) big.push([one(mean(s)), 'stars on average']); if (S) big.push([num(S), 'in S tier']); if (full) big.push([num(full), `got all 10 stars`]); if (words > 50) big.push([num(words), 'words written about them']);
+    if (h > 50) big.push([num(h), `hours on Steam, which is ${num(h / 24)} days`]); if (chars > 5) big.push([num(chars), `ranked in ${inner.length === 1 ? 'a smaller tier list' : inner.length + ' smaller tier lists'}`]); if (m > 6000) big.push([num(m / 1440), X.stats.nonstop || 'days to watch every episode non-stop']);
+    let t = `<div class="s-big">${big.map(([a, b]) => `<p><b>${a}</b> <span>${esc(b)}</span></p>`).join('')}</div>`;
+    if (s.length > 9) {
+      const bins = Array.from({length: 20}, () => []); for (const i of l) if (X.score(i) != null) bins[bin(X.score(i))].push(i);
+      const from = Math.min(bins.findIndex(x => x.length), 8) & ~1, most = Math.max(...bins.map(x => x.length)); if (picked == null || !bins[picked].length) picked = bins.findLastIndex(x => x.length);
+      const at = [...by(s, v => one(v))].sort((a, b) => b[1].length - a[1].length)[0];
+      t += `<div class="s-chart"><h3>Every score</h3><div class="s-cols">${bins.slice(from).map((x, k) => { const b = from + k; return `<button data-bin="${b}" data-t="${cut(b / 2)}" aria-pressed="${b === picked}" aria-label="${span(b)} stars, ${many(x.length)}" data-tip="${span(b)} stars: ${many(x.length)}"${x.length ? '' : ' disabled'} style="--h:${100 * x.length / most}%"><i>${x.length === most ? `<b>${most}</b>` : ''}</i></button>` }).join('')}</div>`
+        + (X.stars ? '' : `<div class="s-axis" aria-hidden="true">${TIERS.map((t, k) => { const lo = Math.max(from, k < 6 ? LINES[k] * 2 : 0), hi = k ? LINES[k - 1] * 2 : 20; return hi > lo ? `<span data-t="${t}" style="grid-column:${lo - from + 1}/${hi - from + 1}">${t}</span>` : '' }).reverse().join('')}</div>`)
+        + `<div class="s-axis s-nums" aria-hidden="true">${Array.from({length: (20 - from) / 2}, (_, k) => `<span style="grid-column:span 2">${from / 2 + k}</span>`).join('')}<b>10</b></div></div>`
+        + `<div class="s-in">${inBin(bins[picked])}</div><p class="s-note">${at[1].length > 2 ? `The score that comes up most is ${X.stars ? +at[0] : at[0]}, for ${many(at[1].length)}. ` : ''}Click a bar to see what's in it.</p>`;
+    }
+    return t;
+  }
+  const inBin = l => `<h4>${span(picked)} stars: ${many(l.length)}</h4><div class="s-row">${l.slice(0, 24).map(i => pic(i, nr(i))).join('')}</div>`;
+
+  /* ---- the best of every year (when they started), or of every decade when the years are when a show came out */
+  function years() {
+    const T = X.stats, d = T.decades ? 10 : 1, l = X.ids.filter(i => yearOf(i)), m = [...by(l, i => Math.floor(yearOf(i) / d) * d)].sort((a, b) => a[0] - b[0]); if (l.length < 10 || m.length < 3) return '';
+    const most = Math.max(...m.map(x => x[1].length)), first = m[0][0], last = m[m.length - 1][0], all = []; for (let y = first; y <= last; y += d) all.push([y, (m.find(x => x[0] === y) || [0, []])[1]]);
+    const short = y => d > 1 ? y + 's' : '’' + String(y).slice(2);
+    return title(T.years, T.yearsnote) + `<div class="s-cols s-small" style="--n:${all.length}">${all.map(([y, x]) => `<div data-tip="${y}${d > 1 ? 's' : ''}: ${many(x.length)}" tabindex="0" role="img" aria-label="${y}${d > 1 ? 's' : ''}, ${many(x.length)}" style="--h:${100 * x.length / most}%"><i${x.length ? '' : ' hidden'}>${x.length === most ? `<b>${most}</b>` : ''}</i><span>${short(y)}</span></div>`).join('')}</div>`
+      + `<div class="s-cards">${m.filter(([, x]) => !X.stars || X.score(x[0]) != null).map(([y, x]) => `<button class="s-card" data-open="${esc(x[0])}"><span class="s-pic">${X.pic(x[0])}<b class="no">${y}${d > 1 ? 's' : ''}</b></span><strong>${esc(X.name(x[0]))}</strong><small>${at(x[0])}${x.length > 1 ? `, best of ${x.length}` : ', the only one'}</small></button>`).join('')}</div>`;
+  }
+  const yearOf = i => X.fact(i).y || year(X.when(i));
+
+  /* ---- each group as one bar, cut into its tiers. The best groups come first, each with a favourite of its own: a game that was
+     played on five things shows up at one of them, and the smallest group picks first. */
+  function mix(h, note, groups) {
+    const l = groups.filter(([, x]) => x.length > 1 && average(x) != null).sort((a, b) => average(b[1]) - average(a[1])); if (l.length < 2 || !X.ids.some(X.tier)) return '';
+    const fav = new Map(); for (const [k, x] of [...l].sort((a, b) => a[1].length - b[1].length)) fav.set(k, x.find(i => ![...fav.values()].includes(i)) || x[0]);
+    return title(h, note) + `<div class="s-key" aria-hidden="true">${cuts().filter(t => !X.stars || t !== '0' || X.ids.some(i => X.tier(i) === t)).map(t => `<span data-t="${t}">${t}</span>`).join('')}</div><ul class="s-mix">${l.map(([k, x]) => {
+      const c = cuts().map(t => [t, x.filter(i => X.tier(i) === t).length]).filter(a => a[1]), say = c.map(([t, n]) => X.stars ? `${n} with ${inStars(+t)}` : `${n} in ${t}`).join(', '), all = c.reduce((s, a) => s + a[1], 0);
+      return `<li><div><strong>${esc(k)}</strong><small>${many(x.length)}</small></div><div class="s-bar" tabindex="0" role="img" aria-label="${esc(k)}: ${say}" data-tip="${esc(say)}">${c.map(([t, n]) => `<i data-t="${t}" style="flex:${n}">${n / all > .07 ? n : ''}</i>`).join('')}</div>${star(average(x))}${pic(fav.get(k), nr(fav.get(k)))}</li>` }).join('')}</ul>`;
+  }
+
+  /* ---- their score next to everyone else's: Steam reviews for the games, TVmaze for the shows, IMDb for the movies */
+  function versus() {
+    const them = i => { const f = X.fact(i); return f.p != null && f.n >= 100 ? f.p / 10 : f.r }, l = X.ids.filter(i => X.score(i) != null && them(i) != null).map(i => ({i, a: X.score(i), b: them(i)})).sort((x, y) => (y.a - y.b) - (x.a - x.b)); if (l.length < 12) return '';
+    const say = x => X.fact(x.i).p != null ? X.fact(x.i).p + '%' : one(x.b), up = l.filter(x => x.a - x.b >= .3).slice(0, 5), down = l.filter(x => x.b - x.a >= .3).slice(-5).reverse(), you = X.me ? 'Me' : 'You';
+    const col = (h, t, l) => l.length ? `<div><h4>${h}</h4><p class="s-note">${esc(t)}</p><ul class="s-vs">${l.map(x => `<li>${pic(x.i)}<div><strong>${esc(X.name(x.i))}</strong><div class="s-line" style="--a:${x.a * 10}%;--b:${x.b * 10}%"><i></i><u></u></div><small><span>${you} <b>${one(x.a)}</b></span><span>${esc(X.stats.them)} <b>${say(x)}</b></span></small></div></li>`).join('')}</ul></div>` : '';
+    return title(X.stats.versus, X.stats.versusnote) + `<div class="s-two">${col('Underrated', `${X.me ? 'I like' : 'You like'} these more than most people do.`, up)}${col('Overrated', `Most people like these a lot more than ${X.me ? 'I do' : 'you do'}.`, down)}</div>`;
+  }
+
+  /* ---- series: three or more with the same name in them */
+  function series() {
+    const l = Object.entries(X.stats.series || {}).map(([n, r]) => [n, X.ids.filter(i => new RegExp(r, 'i').test(X.name(i)))]).filter(x => x[1].length > 2).sort((a, b) => b[1].length - a[1].length || average(b[1]) - average(a[1])).slice(0, 8); if (!l.length) return '';
+    return title('Biggest series', X.stars ? 'The number on each one is its stars.' : 'The number on each one is its place in the list.') + `<ul class="s-series">${l.map(([n, x]) => { const v = average(x); return `<li${v == null ? '' : ` data-t="${cut(v)}"`}><div><strong>${esc(n)}</strong><span>${many(x.length)}</span>${star(v)}</div><div class="s-row">${x.map(i => pic(i, nr(i))).join('')}</div></li>` }).join('')}</ul>`;
+  }
+
+  /* ---- plain bars with a picture: hours on Steam, or how long a show is */
+  const bars = (l, cls = '') => { const most = Math.max(...l.map(x => x.v)); return `<ul class="s-bars ${cls}" style="--rows:${Math.ceil(l.length / 2)}">${l.map(x => `<li>${x.i ? pic(x.i) : ''}<div><strong>${esc(x.n)}</strong><div class="s-fill" style="--v:${100 * x.v / most}%"><i></i><b>${esc(x.t)}</b></div>${x.s ? `<small>${esc(x.s)}</small>` : ''}</div>${x.r || ''}</li>`).join('')}</ul>` };
+  function hours() {
+    const l = X.ids.filter(i => X.hours(i) >= 1).sort((a, b) => X.hours(b) - X.hours(a)).slice(0, 10); if (l.length < 5) return '';
+    return title('Time isn’t everything', 'The most hours on Steam, and where each one ended up in the list.') + bars(l.map(i => ({i, n: X.name(i), v: X.hours(i), t: num(X.hours(i)) + ' h', s: 'Number ' + place(i)})), 's-twice');
+  }
+  const mins = m => `${m >= 60 ? Math.floor(m / 60) + ' h ' : ''}${m % 60 ? m % 60 + ' min' : ''}`.trim();
+  function long() {
+    const T = X.stats.long, l = X.ids.filter(i => X.fact(i).m).sort((a, b) => X.fact(b).m - X.fact(a).m); if (l.length < 12) return ''; const say = m => T ? mins(m) : m >= 2880 ? num(m / 1440) + ' days' : num(m / 60) + ' hours';
+    const row = i => ({i, n: X.name(i), v: X.fact(i).m, t: say(X.fact(i).m), s: T ? at(i) : `${num(X.fact(i).e)} episodes`});
+    return title(...(T || ['How long they’d take to watch', 'Every episode so far, without a break.'])) + bars(l.slice(0, 10).map(row), 's-twice');
+  }
+
+  /* ---- the words they use most, and the average score those go with */
+  function words() {
+    const l = X.ids.filter(i => X.said(i)); if (l.length < 20) return ''; const m = by(l, i => [...new Set(X.said(i).toLowerCase().replace(/’/g, "'").replace(/'(?=\w)/g, '').match(/[a-z]{2,}/g) || [])].filter(w => !DULL.has(w)));
+    const t = [...m].filter(x => x[1].length > 2).sort((a, b) => b[1].length - a[1].length).slice(0, 13); if (t.length < 5) return '';
+    return title('Favourite words', `The words that come up most in ${X.me ? 'my' : 'your'} ${l.length} descriptions, and the average score they go with.`) + bars(t.map(([w, x]) => ({n: `“${w}”`, v: x.length, t: String(x.length), r: star(average(x))})), 's-twice');
+  }
+
+  /* ---- everyone and everything in S in the tier lists inside */
+  function stars() {
+    const l = X.ids.flatMap(i => X.inner(i).map(L => ({i, L}))).filter(x => (x.L.o.S || []).length); if (!l.length) return '';
+    return title('S tier in the smaller lists', `The best of every tier list inside ${/^[aeiou]/.test(X.words.game) ? 'an' : 'a'} ${X.words.game}.`) + l.map(({i, L}) => `<div class="s-chars"><button data-open="${esc(i)}"><strong>${esc(X.name(i))}</strong><span>${esc(L.n)}</span></button><ul>${L.o.S.map(([n, u]) => `<li>${u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async">` : ''}${n ? `<span>${esc(n)}</span>` : ''}</li>`).join('')}</ul></div>`).join('');
+  }
+
+  /* ---- odds and ends: one picture and one line each */
+  function odds() {
+    const l = X.ids, n = l.length, o = [], add = (h, i, t) => { if (i && !o.some(x => x.i === i && x.h === h)) o.push({h, i, t}) }, len = i => (X.said(i) || '').split(/\s+/).filter(Boolean).length, I = X.me ? 'I' : 'you'; if (n < 10) return '';
+    if (X.stars) { const p = l.filter(i => X.score(i) != null); if (p.length > 9) add('The fewest stars', p[p.length - 1], at(p[p.length - 1])) }
+    else add('Right in the middle', l[Math.floor((n - 1) / 2)], `Number ${Math.floor((n - 1) / 2) + 1} of ${n}`);
+    if (!X.stars) add('Dead last', l[n - 1], X.score(l[n - 1]) == null ? `Number ${n}` : `Number ${n}, with ${one(X.score(l[n - 1]))} stars`);
+    const once = l.filter(i => /\b(?:play(?:ed|ing)|watch(?:ed|ing)|seen|saw)\b.{0,24}\bonce\b/i.test(X.said(i) || '')); if (once.length > 2) add(`The best one ${I} only ${X.words.playing === 'playing' ? 'played' : 'watched'} once`, once[0], at(once[0]));
+    const old = l.filter(i => /nostalg/i.test(X.said(i) || '')); if (old.length > 2) add('The best of the nostalgic ones', old[0], at(old[0]));
+    const long = l.filter(i => len(i) > 14).sort((a, b) => len(b) - len(a))[0]; if (long) add(`The one ${I} wrote the most about`, long, `${len(long)} words`);
+    if (X.mine && !X.stars) { const p = l.filter(i => X.score(i) != null), q = [...p].sort((a, b) => X.score(b) - X.score(a)), gap = i => p.indexOf(i) - q.indexOf(i), w = [...p].sort((a, b) => Math.abs(gap(b)) - Math.abs(gap(a)))[0]; if (w && Math.abs(gap(w)) > n / 5) add('The stars and the list don’t agree', w, `${one(X.score(w))} stars, but number ${place(w)}`) }
+    const y = l.filter(i => X.fact(i).y).sort((a, b) => X.fact(a).y - X.fact(b).y); if (y.length > 9) { const came = X.stats.out || 'It started in'; add('The oldest one', y[0], `${came} ${X.fact(y[0]).y}`); const z = y.filter(i => X.fact(i).y === X.fact(y[y.length - 1]).y); add('The newest one', z.sort((a, b) => place(a) - place(b))[0], `${came} ${X.fact(z[0]).y}`) }
+    const e = l.filter(i => X.fact(i).m).sort((a, b) => X.fact(a).m - X.fact(b).m)[0]; if (e) add('The shortest one', e, X.fact(e).e ? `${X.fact(e).e} episodes, ${num(X.fact(e).m / 60)} hours in total` : mins(X.fact(e).m));
+    return title('Odds and ends') + `<div class="s-cards s-odds">${o.map(x => `<button class="s-card" data-open="${esc(x.i)}"><em>${esc(x.h)}</em><span class="s-pic">${X.pic(x.i)}</span><strong>${esc(X.name(x.i))}</strong><small>${esc(x.t)}</small></button>`).join('')}</div>`;
+  }
+
+  /* what is on the page, in order: which part, and s-half for the ones that go two by two. One that is left alone gets the full width. */
+  const channels = () => mix(...(X.stats.makers || ['Every channel', 'The channels with the most shows in the list, and how those did.']), [...by(X.ids.filter(i => X.fact(i).c), i => X.fact(i).c)].filter(x => x[1].length > 2).sort((a, b) => b[1].length - a[1].length).slice(0, 9));
+  const PARTS = [['top', top, 's-top'], ['years', years], ['kinds', () => mix(X.stats.kinds, X.stats.kindsnote, [...by(X.ids, X.groups)].filter(x => X.kinds[x[0]]).map(([k, x]) => [X.kinds[k], x])), 's-half'], ['channels', channels, 's-half'], ['words', words, 's-half'], ['versus', versus], ['hours', hours], ['long', long], ['series', series], ['stars', stars], ['odds', odds]];
+
+  /* the little label over whatever the mouse or the keyboard is on */
+  function hint(n) {
+    if (!tip) { tip = document.createElement('div'); tip.id = 'tip'; tip.setAttribute('aria-hidden', 'true'); document.body.append(tip) }
+    tip.hidden = !n; if (!n) return; tip.textContent = n.dataset.tip; const a = (n.querySelector('i:not(.pic)') && n.closest('.s-cols') ? n.querySelector('i') : n).getBoundingClientRect(), b = tip.getBoundingClientRect(), up = a.top - b.height - 9;
+    tip.style.left = Math.max(6, Math.min(innerWidth - b.width - 6, a.left + a.width / 2 - b.width / 2)) + 'px'; tip.style.top = (up > 4 ? up : a.bottom + 9) + 'px';
+  }
+  function start(b) {
+    box = b; box.classList.add('s'); const on = e => e.target.closest && e.target.closest('[data-tip]');
+    box.addEventListener('pointerover', e => { if (e.pointerType !== 'touch') hint(on(e)) }); box.addEventListener('pointerleave', () => hint()); box.addEventListener('focusin', e => hint(e.target.matches(':focus-visible') && on(e))); box.addEventListener('focusout', () => hint()); addEventListener('scroll', () => hint(), {passive: true});
+    box.addEventListener('click', e => {
+      const o = e.target.closest('[data-open]'), c = e.target.closest('[data-bin]'); if (o) { hint(); X.open(o.dataset.open, o); return } if (!c) return;
+      picked = +c.dataset.bin; for (const x of c.parentNode.children) x.setAttribute('aria-pressed', x === c); box.querySelector('.s-in').innerHTML = inBin(X.ids.filter(i => X.score(i) != null && bin(X.score(i)) === picked));
+    });
+  }
+  return (b, x) => {
+    X = x; if (box !== b) start(b); if (X.ids.length < 5) { if (box.dataset.h !== 'few') { box.dataset.h = 'few'; box.innerHTML = `<section>${title('Not enough to go on yet', `${X.stars ? 'Tick' : 'Rank'} five ${X.words.games} or more, and there will be something to see here.`)}</section>` } return } if (box.dataset.h === 'few') { box.textContent = ''; box.dataset.h = '' }
+    const old = new Map([...box.children].map(n => [n.dataset.part, n]));
+    let alone = null; const now = PARTS.map(([k, f, cls]) => ({k, h: f(), cls: cls || ''})).filter(x => x.h); for (const x of now) if (x.cls !== 's-half') { if (alone) alone.cls = ''; alone = null } else alone = alone ? null : x; if (alone) alone.cls = '';
+    lay(box, now.map(({k, h, cls}) => { let n = old.get(k); if (!n) { n = document.createElement('section'); n.dataset.part = k } n.className = cls; if (n.h !== h) { n.h = h; n.innerHTML = h } return n }));
+  };
+})();
+
+{
+/* how wide the longest word of a name is, counted in letter heights. A name that would be split in the middle gets smaller instead (--w in the styles). */
+const wide = t => Math.max(...(t.match(/[^\s-]+-?/g) || ['']).map(w => [...w].reduce((s, c) => s + (/[ijlI.,:;!'’()]/.test(c) ? .31 : /[frt1]/.test(c) ? .43 : /[mwMW]/.test(c) ? .92 : /[A-Z0-9&]/.test(c) ? .71 : /[acekosvxyz]/.test(c) ? .585 : .625), .05))).toFixed(2);
+const word = (n, t) => { if (n.textContent !== t) { n.textContent = t; n.style.setProperty('--w', wide(t)) } };
+const $ = i => document.getElementById(i), all = (n, s) => [...n.querySelectorAll(s)], put = (n, t) => { if (n.textContent !== t) n.textContent = t };
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), slug = n => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const C = JSON.parse($('setup').textContent), W = C.words, STARS = C.stars, WORDS = {...C.tiers, ...STARS, '?': 'Not rated yet'}, CUT = STARS ? STEPS : TIERS, howMany = c => c + ' ' + (c === 1 ? W.game : W.games);
+/* D is the ranking: r the order, best first, g what each one is (name, groups, video, picture, in the second list, in the third list, own picture), s scores */
+let D = JSON.parse($('data').textContent), TIER = new Map(), view = 'list', list = 'full', f = '', q = '', open = null, L = [], nums = new Map();
+/* the full list and two versions of it: what they are called and their addresses come from config.json */
+const MORE = C.lists ? [C.lists.short, C.lists.only] : [], LISTS = {full: () => true, ...Object.fromEntries(MORE.map((m, k) => [m.at, i => D.g[i][4 + k]]))}, name = i => D.g[i][0], score = i => D.s[i] ?? null, where = i => D.g[i][1].split(' '), label = i => where(i).map(k => C.groups[k]).filter(Boolean).join(', ');
+
+/* a picture: their own one, else the small or the big one, else the initials. One that isn't on this website yet comes from where the
+   live data comes from, and is tried here again a bit later. */
+const TINT = ['#ff8d7e', '#ffb057', '#8fe06f', '#ffdc4d', '#ff9ed2'], late = new Set(), first = l => l.flatMap(u => C.live ? [u, C.live + u] : [u]).find(u => !late.has(u)) || '';
+function src(i, big) { const [, , , kind, , , own] = D.g[i], l = []; if (own) l.push('pics/own/' + own); if (big && kind > 1) l.push(`pics/big/${i}.webp`); if (kind) l.push(`pics/${i}.webp`); return first(l) }
+function pic(i, big, eager) {
+  const u = src(i, big), n = name(i).replace(/[^\p{L}\p{N} ]/gu, '').split(' ').filter(w => w && !/^(the|of|and|a|in)$/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  return u ? `<img class="pic${u.includes('/big/') && D.g[i][3] === 3 ? ' three' : ''}" src="${esc(u)}" alt=""${eager ? '' : ' loading="lazy"'} decoding="async" draggable="false">` : `<i class="pic none" style="--c:${TINT[name(i).length % 5]}">${esc(n)}</i>`;
+}
+addEventListener('error', e => { const n = e.target, u = n.tagName === 'IMG' && n.matches('.pic,.row img,.s-chars img') && n.getAttribute('src'); if (!u || late.has(u)) return; late.add(u); draw(); setTimeout(() => { late.delete(u); draw() }, 150000) }, true);
+
+const CARDS = new Map(), card = i => { let n = CARDS.get(i); if (!n) { n = document.createElement('li'); n.dataset.id = i; n.innerHTML = '<button class="k"><i></i><b class="no"></b><span><b class="pt"></b><span></span><small></small></span></button>'; CARDS.set(i, n) } return n };
+const cards = () => L.map(card), GAPS = [1, 2, 3].map(k => { const n = document.createElement('li'); n.className = 'gap t' + k; n.setAttribute('aria-hidden', 'true'); n.innerHTML = `<div class="k"><i class="pic none">?</i><b class="no">${k}</b><span>Still to come</span></div>`; return n });
+/* the wall: the best ones, and while there are few, others that were watched or played but have no place yet (o) */
+function drawWall() { const h = [...D.r.filter(i => src(i)).map(i => pic(i, false, true)), ...(D.o || []).map(i => first([`pics/${i}.webp`])).filter(Boolean).map(u => `<img class="pic" src="${esc(u)}" alt="" decoding="async" draggable="false">`)].slice(0, C.shape === 'tall' ? 27 : 20).join(''), w = $('wall'); if (w.dataset.h !== h) { w.dataset.h = h; w.innerHTML = h } }
+function draw() {
+  if (($('find').hidden = D.r.length < 5) || view !== 'list') f = q = $('q').value = '';
+  if (D.r.length < 10 || view === 'play' && !playable()) view = 'list'; $('tabs').hidden = D.r.length < 10; for (const a of $('tabs').children) if (a.dataset.v === 'play') a.hidden = !playable(); for (const a of $('tabs').children) a.dataset.v === view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); for (const v of ['list', 'stats', 'play']) $('v-' + v).hidden = v !== view;
+  TIER = STARS ? stepsOf(D.r, score) : tiersOf(D.r, score);
+  const size = Object.fromEntries(Object.keys(LISTS).map(k => [k, D.r.filter(LISTS[k]).length])), has = k => size[k] > 2 && (k === 'full' || size[k] < size.full); if (!has(list)) list = 'full';
+  $('which').hidden = view === 'play' || !MORE.some(m => has(m.at)); for (const b of $('which').children) { const k = b.dataset.l, m = MORE.find(m => m.at === k); b.hidden = !has(k); b.setAttribute('aria-pressed', k === list); const t = howMany(size[k]) + (m && m.more ? `<i>${esc(m.more)}</i>` : ''); if (b.lastElementChild.dataset.t !== t) { b.lastElementChild.dataset.t = t; b.lastElementChild.innerHTML = t } }
+  const r = D.r.filter(LISTS[list]), used = Object.keys(C.groups).filter(k => r.some(i => where(i).includes(k))); if (!used.includes(f)) f = '';
+  const chips = used.length > 1 ? ['', ...used].map(k => `<button class="chip" data-f="${k}">${k ? C.groups[k] : 'Everything'}</button>`).join('') : ''; if ($('chips').dataset.h !== chips) { $('chips').dataset.h = chips; $('chips').innerHTML = chips } for (const b of $('chips').children) b.setAttribute('aria-pressed', !q && b.dataset.f === f);
+  const some = !!(f || q); L = q ? r.filter(i => slug(name(i)).includes(q)) : f ? r.filter(i => where(i).includes(f)) : r; nums = new Map(r.map((i, k) => [i, k + 1])); document.body.classList.toggle('some', some); $('none').hidden = !!L.length || !D.r.length; const fresh = D.r.length < 4; document.body.classList.toggle('fresh', fresh); $('soon').hidden = STARS ? TIER.size > 0 || some : !fresh; if (fresh && !STARS) put($('soon').firstElementChild, D.r.length ? 'Just getting started' : 'Nothing ranked yet');
+  /* the podium belongs to the first tier when all three are in it, otherwise it stands above them */
+  const tier = i => TIER.get(i) || '', cut = TIER.size > 0, top = !some && !STARS && (L.length > 2 || D.r.length < 3) ? 3 : 0, home = tier(L[0]), same = top && tier(L[2]) === home, rows = new Map((cut ? CUT : ['']).map(t => [t, []])), count = {};
+  L.forEach((i, k) => { const t = tier(i); count[t] = (count[t] || 0) + 1; if (k >= top) rows.get(t).push(i) });
+  $('strip').hidden = !cut || !L.length; for (const b of $('strip').children) { const n = count[b.dataset.t] || 0; put(b.lastElementChild, String(n)); b.style.flexGrow = n; b.disabled = !n; b.hidden = !!STARS && !n; b.setAttribute('aria-label', `${STARS ? b.title : `${b.dataset.t} tier, ${WORDS[b.dataset.t]}`}, ${howMany(n)}`) }
+  const T3 = $('top3'), was = T3.closest('.tier'); T3.hidden = !top; T3.classList.toggle('mixed', !same); if (was && !(same && was.dataset.t === home)) $('board').prepend(T3);
+  const old = new Map([...$('rows').children].map(n => [n.dataset.t || '', n]));
+  lay($('rows'), [...rows].filter(([t, a]) => a.length || same && t === home).map(([t]) => { let n = old.get(t); if (!n) { n = document.createElement('section'); n.className = 'tier'; if (t) n.dataset.t = t; n.innerHTML = (t ? `<div class="mark"><div><h2>${t}</h2><strong>${esc(WORDS[t])}</strong><span></span></div></div>` : '') + '<div class="in"><ol class="rank"></ol></div>' } if (t) put(n.querySelector('.mark span'), howMany(count[t])); const box = n.lastElementChild; if (same && t === home && T3.parentNode !== box) box.prepend(T3); return n }));
+  lay(T3, [...L.slice(0, top).map(card), ...GAPS.slice(L.length, top)]); for (const n of $('rows').children) lay(n.querySelector('.rank'), rows.get(n.dataset.t || '').map(card));
+  L.forEach((i, k) => {
+    const n = card(i), b = n.firstElementChild, no = b.children[1], [pt, nm, sm] = b.lastElementChild.children, v = score(i), t = tier(i), p = src(i, k < top) + '|' + name(i); if (b.dataset.pic !== p) { b.dataset.pic = p; b.firstElementChild.outerHTML = pic(i, k < top, k < top) }
+    for (const x of ['t1', 't2', 't3']) n.classList.toggle(x, k < top && x === 't' + (k + 1)); put(no, STARS ? v == null ? '' : brief(v) : String(nums.get(i))); no.hidden = !!STARS && v == null; if (t) no.dataset.t = t; else delete no.dataset.t; put(pt, v == null ? '' : v.toFixed(1)); pt.hidden = !!STARS || v == null; word(nm, name(i)); word(sm, label(i));
+  });
+  drawWall(); if (view === 'stats') drawNumbers(); if (view === 'play') drawPlay(); if (open && !D.g[open]) open = null; if (open) drawPage();
+}
+
+/* ---- the stats of the list that is chosen: stats.js draws them, this is what it needs to know. Hours aren't in the data, so they aren't here either. */
+let lastPic = null; const NONE = {}, drawNumbers = () => drawStats($('v-stats'), {ids: D.r.filter(LISTS[list]), name, score, stars: !!STARS, tier: i => (TIER.get(i) || '').replace('?', ''), pic: i => pic(i), groups: where, said: i => (D.d || NONE)[i], when: i => (D.w || NONE)[i], fact: i => (D.f || NONE)[i] || NONE, hours: () => 0,
+  inner: i => ((D.l || NONE)[i] || []).map(L => ({n: L.n, o: Object.fromEntries(Object.entries(L.o).map(([t, l]) => [t, l.map(([n, p]) => [n, p && first(['pics/own/' + p])])]))})), kinds: C.groups, words: W, stats: C.stats, me: true, open: (i, n) => { lastPic = n; show(i) }});
+
+/* ---- the guessing game: two of them, and which one is higher? Far apart to begin with, closer together the longer it goes well. */
+let P = null, streak = 0; const BEST = 'best-' + location.pathname; let best = 0; try { best = +localStorage.getItem(BEST) || 0 } catch {}
+/* the ones it can ask about. In a star list that needs stars, and two with the same number are never put against each other. */
+const field = () => STARS ? D.r.filter(i => score(i) != null) : D.r, playable = () => { const l = field(); return l.length > 9 && (!STARS || score(l[0]) !== score(l[l.length - 1])) };
+function deal(tries = 0) {
+  const l = field(), n = l.length, gap = Math.max(3, Math.round(n * Math.max(.04, .42 - streak * .03))), a = Math.floor(Math.random() * (n - gap)), b = Math.min(n - 1, a + gap + Math.floor(Math.random() * n * .12)), two = [l[a], l[b]]; if (tries < 200 && (STARS && score(two[0]) === score(two[1]) || P && P.two.some(i => two.includes(i)) && n > 20)) return deal(tries + 1); if (STARS && score(two[0]) === score(two[1])) two.splice(0, 2, l[0], l[n - 1]);
+  P = {two: Math.random() < .5 ? two : two.reverse(), told: false}; for (const i of P.two) { const u = src(i, true); if (u) new Image().src = u }
+}
+function drawPlay() {
+  if (!P || P.two.some(i => !D.g[i] || STARS && score(i) == null) || STARS && score(P.two[0]) === score(P.two[1])) deal(); const at = i => D.r.indexOf(i), win = at(P.two[0]) < at(P.two[1]) ? P.two[0] : P.two[1], key = P.two.join() + P.told + P.two.map(at) + P.two.map(score); $('v-play').classList.toggle('told', P.told);
+  if ($('duel').dataset.k !== key) { $('duel').dataset.k = key; $('duel').innerHTML = P.two.map(i => `<button data-id="${esc(i)}"${P.told ? ' disabled' : ''}${i === win ? ' data-win' : ''}>${pic(i, true, true)}<b class="no">${!P.told ? '' : STARS ? brief(score(i)) + ' ★' : at(i) + 1}</b><strong>${esc(name(i))}</strong></button>`).join('') }
+  put($('p-now'), String(streak)); put($('p-best'), String(best));
+  const say = !P.told ? STARS ? 'Click the one you think got more stars from me.' : 'Click the one you think is higher on my list.' : P.right ? `Yes! ${name(win)} ${STARS ? `got ${inStars(score(win))}` : `is number ${at(win) + 1}`}.` : `No, ${name(win)} ${STARS ? `got more, with ${inStars(score(win))}` : 'is higher'}. ${P.was ? `You got ${P.was} in a row.` : ''}`, h = `<span>${esc(say)}</span>${P.told && !P.right ? '<button type="button">Try again</button>' : ''}`; if ($('p-say').dataset.h !== h) { $('p-say').dataset.h = h; $('p-say').innerHTML = h }
+}
+const next = () => { deal(); draw() };
+$('duel').onclick = e => {
+  const b = e.target.closest('button'); if (!b || P.told) return; const [a, c] = P.two, other = b.dataset.id === a ? c : a; P.told = true; P.right = D.r.indexOf(b.dataset.id) < D.r.indexOf(other); P.was = streak;
+  if (P.right) { if (++streak > best) { best = streak; try { localStorage.setItem(BEST, best) } catch {} } setTimeout(() => { if (view === 'play' && P.right) next() }, 1500) } else streak = 0; draw(); if (!P.right) $('p-say').querySelector('button').focus({preventScroll: true});
+};
+$('p-say').onclick = e => { if (e.target.closest('button')) next() };
+
+/* ---- the page of one: its big picture, number, tier and score, and what they wrote if they chose to share that */
+const sheet = $('sheet'), arrow = (b, i, t) => { b.disabled = !i; b.setAttribute('aria-label', b.title = i ? t + name(i) : '') };
+function drawPage() {
+  const i = open, k = L.indexOf(i), t = (TIER.get(i) || '').replace('?', ''), v = score(i), p = src(i, true) + i; $('hero').toggleAttribute('data-t', !!t); if (t) $('hero').dataset.t = t;
+  if ($('g-pic').dataset.p !== p) { $('g-pic').dataset.p = p; $('g-pic').innerHTML = pic(i, true, true) }
+  put($('g-no'), STARS ? v == null ? 'Not rated yet' : '' : 'Number ' + (nums.get(i) || D.r.indexOf(i) + 1)); put($('g-name'), name(i)); $('g-tier').hidden = !t; if (t) { put($('g-tier').firstElementChild, t); put($('g-tier').lastElementChild, WORDS[t]) }
+  $('g-score').hidden = v == null; if (v != null) { put($('g-score').firstElementChild, STARS ? brief(v) : v.toFixed(1)); $('g-score').lastElementChild.style.setProperty('--v', v * 10 + '%') } put($('g-src'), label(i));
+  $('g-see').href = D.g[i][2] ? 'https://www.youtube.com/watch?v=' + D.g[i][2] : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name(i) + ' ' + W.search);
+  const [a, b] = all(sheet, '[data-do=prev],[data-do=next]'); arrow(a, k > 0 && L[k - 1], 'Before it: '); arrow(b, k >= 0 && L[k + 1], 'After it: ');
+  const text = (D.d || {})[i], when = (D.w || {})[i], in1 = (D.l || {})[i] || [], h = (text ? `<div><h3>Description</h3><p>${esc(text)}</p></div>` : '') + (when ? `<div><h3>Started watching</h3><p>${esc(when)}</p></div>` : '')
+    + in1.map(x => `<div><h3>${esc(x.n)}</h3>${Object.entries(x.o).map(([t, l]) => `<div class="row" data-t="${t}"><b><i>${t}</i>${esc(C.tiers[t])}</b><ul>${l.map(([n, p]) => { const u = p && first(['pics/own/' + p]); return `<li>${u ? `<img src="${esc(u)}" alt="" loading="lazy">` : p ? '<i></i>' : ''}${n ? `<span style="--w:${wide(n)}">${esc(n)}</span>` : ''}</li>` }).join('')}</ul></div>`).join('')}</div>`).join('');
+  $('g-more').hidden = !h; if ($('g-more').dataset.h !== h) { $('g-more').dataset.h = h; $('g-more').innerHTML = h }
+}
+const addr = (i, v = view) => { const l = v === 'stats' ? 'stats' + (list === 'full' ? '' : '-' + list) : v === 'play' ? 'play' : list; return i ? `#${l}/${encodeURIComponent(i)}` : l === 'full' ? location.pathname + location.search : '#' + l };
+function show(i, step) { if (!D.g[i]) return; const s = open || step ? history.state : {deep: 1}; open = i; history[sheet.open ? 'replaceState' : 'pushState'](s, '', addr(i)); drawPage(); if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0 }
+function shut() { if (history.state && history.state.deep) history.back(); else { history.replaceState(null, '', addr()); route() } }
+/* the address says what is open: #short, #short/minecraft, #stats, #stats-short or #play */
+function route() {
+  const [l, i] = location.hash.slice(1).split('/').map(x => { try { return decodeURIComponent(x) } catch { return '' } }), was = open, m = /^stats-?(.*)$/.exec(l || ''), old = view; view = m ? 'stats' : l === 'play' ? 'play' : 'list'; list = m && LISTS[m[1]] ? m[1] : LISTS[l] ? l : 'full'; open = D.g[i] ? i : null; draw();
+  if (view !== old && !open) { const t = $('tabs').getBoundingClientRect().top; if (t < 0 || (view === 'play' && innerWidth < 701)) scrollTo(0, scrollY + t - 10); if (view === 'stats') { const n = $('v-stats'); n.classList.add('s-go'); setTimeout(() => n.classList.remove('s-go'), 900) } }
+  if (open && !sheet.open) { sheet.showModal(); sheet.scrollTop = 0 } else if (!open && sheet.open) { sheet.close(); const n = view === 'stats' ? lastPic : CARDS.has(was) && CARDS.get(was).firstElementChild; if (n && n.isConnected) n.focus({preventScroll: true}) }
+}
+addEventListener('popstate', route);
+sheet.addEventListener('cancel', e => { e.preventDefault(); shut() }); sheet.addEventListener('close', () => { if (open) shut() });
+sheet.onclick = e => { const b = e.target.closest('[data-do]'), r = sheet.getBoundingClientRect(); if (b) b.dataset.do === 'close' ? shut() : turn(b.dataset.do === 'prev' ? -1 : 1); else if (e.target === sheet && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) shut() };
+const turn = d => { const i = L[L.indexOf(open) + d]; if (i) show(i, true) };
+addEventListener('keydown', e => { if (open && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); turn(e.key === 'ArrowLeft' ? -1 : 1) } });
+
+$('which').innerHTML = [{at: 'full', name: 'Full list'}, ...MORE].map(m => `<button data-l="${m.at}"><b>${esc(m.name)}</b><span></span></button>`).join('');
+if (STARS) {
+  document.documentElement.dataset.stars = ''; $('strip').setAttribute('aria-label', 'Go to a number of stars'); put($('v-play').querySelector('h2'), 'Which one did I rate higher?');
+  put($('soon').firstElementChild, 'No stars yet'); put($('soon').lastElementChild, `These are the ${W.games} I've watched. Keep this page open and you'll see the stars come in as I rate them.`);
+}
+$('strip').innerHTML = CUT.map(t => `<button data-t="${t}" title="${esc((STARS && +t >= 0 ? inStars(+t) + ', ' : '') + WORDS[t])}"><b>${t}</b><span></span></button>`).join('');
+const calm = () => STILL.matches ? 'auto' : 'smooth';
+$('strip').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = [...$('rows').children].find(x => x.dataset.t === b.dataset.t); (n || $('top3')).scrollIntoView({behavior: calm()}) };
+$('board').onclick = e => { const n = e.target.closest('li'); if (n && e.target.closest('.k')) show(n.dataset.id) };
+$('which').onclick = e => { const b = e.target.closest('[data-l]'); if (b && b.dataset.l !== list) slide(cards, () => { list = b.dataset.l; history.replaceState(null, '', addr()); draw() }, {ms: 380}) };
+$('tabs').onclick = e => { const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); if (a.dataset.v === view) return; const l = list; history.pushState(null, '', addr(null, a.dataset.v)); route(); if (view === 'play') list = l };
+$('chips').onclick = e => { const b = e.target.closest('[data-f]'); if (b) slide(cards, () => { f = b.dataset.f; q = $('q').value = ''; draw() }, {ms: 380}) };
+$('q').oninput = e => { q = slug(e.target.value); draw() };
+
+/* ---- live. Every version of the ranking has a number, and the next one is asked for until it is there, each time at another
+   address (share.py says why). */
+let spot = Math.floor(Math.random() * 1000), timer = 0, bad = 0, heard = D.at * 1000, asked = Date.now(), on = false;
+function drawWhen() {
+  const s = Math.max(0, Date.now() / 1000 - D.at), m = Math.round(s / 60), h = Math.round(m / 60), t = !D.at || !D.r.length ? '' : s < 60 ? 'just now' : m < 60 ? `${m} minute${m === 1 ? '' : 's'} ago` : h < 24 ? `${h} hour${h === 1 ? '' : 's'} ago` : 'on ' + new Date(D.at * 1000).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  document.body.classList.toggle('on', on); put($('when'), on ? 'Live' + (t && ', changed ' + t) : t && 'Changed ' + t); $('when').parentNode.style.visibility = on || t ? '' : 'hidden';
+}
+async function ask() {
+  clearTimeout(timer); if (document.hidden || !C.live) return; const long = Date.now() - asked > 900000; asked = Date.now();
+  try {
+    const r = await fetch(`${C.live}${long ? 'latest' : D.n + 1}/${spot = (spot + 1) % 1000}.json`, {cache: 'no-store'}); on = r.ok || r.status === 404; bad = on ? 0 : bad + 1; if (r.ok) take(await r.json());
+  } catch { on = false; bad++ }
+  drawWhen(); timer = setTimeout(ask, bad ? Math.min(300, 12 * 2 ** bad) * 1000 : Date.now() - heard < 300000 ? 6000 : 15000);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; drawWhen(); clearTimeout(timer); timer = setTimeout(ask, Math.max(0, asked + 4000 - Date.now())) });      // also when it was opened behind another tab and nothing has been asked yet
+setInterval(drawWhen, 20000);
+function take(d) { if (!d || !(d.n > D.n) || !Array.isArray(d.r) || !d.g || !d.s) return; heard = Date.now(); const old = D; slide(cards, () => { D = d; draw() }, {ms: 700}); tell(old) }
+/* what is different, in a few words: the ones that moved are those outside the longest run that kept its order */
+function tell(old) {
+  const was = new Map(old.r.map((i, k) => [i, k])), now = new Map(D.r.map((i, k) => [i, k])), added = D.r.filter(i => !was.has(i)), gone = old.r.filter(i => !now.has(i)), both = D.r.filter(i => was.has(i)), run = [], from = new Map();
+  for (const i of both) { let a = 0, b = run.length; while (a < b) { const m = a + b >> 1; was.get(run[m]) < was.get(i) ? a = m + 1 : b = m } from.set(i, run[a - 1]); run[a] = i }
+  /* in a star list one only moves because its stars changed, so that is what to tell */
+  const kept = new Set(); for (let i = run[run.length - 1]; i; i = from.get(i)) kept.add(i); let moved = STARS ? [] : both.filter(i => !kept.has(i));
+  if (moved.length === 1) { const i = moved[0], k = both.indexOf(i), o = old.r.filter(x => now.has(x)), j = both[k - 1]; if (j && o.indexOf(j) === k && o.indexOf(i) === k - 1) moved = [j] }        // two neighbours swapped: tell about the one that went up
+  const rated = D.r.filter(i => was.has(i) && D.s[i] !== old.s[i]), n = added.length + gone.length + moved.length + rated.length; if (!n) return;
+  const i = added[0] || moved[0] || rated[0], at = i && `number ${nums.get(i) || now.get(i) + 1}${nums.has(i) || list === 'full' ? '' : ' in the full list'}`;
+  const t = STARS && n === 1 ? !i ? `${old.g[gone[0]][0]} left the list` : D.s[i] == null ? added.length ? `${name(i)} is new on the list` : `${name(i)} has no stars any more` : `${name(i)} ${added.length ? 'is new, with' : old.s[i] == null ? 'got' : 'now has'} ${inStars(D.s[i])}` : n > 1 && !(moved.length + added.length === 1 && rated[0] === i && n === 2) ? `${n} changes just now` : added.length ? `${name(i)} is new, at ${at}` : moved.length ? `${name(i)} moved ${now.get(i) < was.get(i) ? 'up' : 'down'} to ${at}` : rated.length ? D.s[i] == null ? `${name(i)} has no score any more` : `${name(i)} ${old.s[i] == null ? 'got' : 'now has'} a score of ${D.s[i].toFixed(1)}` : `${old.g[gone[0]][0]} left the list`;
+  for (const x of [...added, ...moved, ...rated]) { const c = CARDS.get(x); if (c) { c.classList.remove('new'); c.offsetWidth; c.classList.add('new'); setTimeout(() => c.classList.remove('new'), 7000) } }
+  const b = $('say'); b.hidden = true; b.offsetWidth; b.innerHTML = (i ? pic(i, false, true) : '') + `<span>${esc(t)}</span>`; b.dataset.id = i || ''; b.hidden = false; clearTimeout(b.t); b.t = setTimeout(() => { b.hidden = true }, 9000);
+}
+$('say').onclick = e => { const n = CARDS.get(e.currentTarget.dataset.id); $('say').hidden = true; if (view !== 'list') { history.pushState(null, '', addr(null, 'list')); route() } if (n && n.isConnected) n.scrollIntoView({block: 'center', behavior: calm()}) };
+route(); drawWhen(); ask();
+}
+</script>
+</body>
+</html>
